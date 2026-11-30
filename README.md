@@ -25,7 +25,7 @@ These are patterns I built for my own daily work and generalized for anyone to u
 | Skill | Commands | What it solves |
 |-------|----------|---------------|
 | [Session Management](session-management/) | `/start`, `/end`, `/update`, `/today` | Claude Code has no memory between sessions — this adds it |
-| [Code Review](code-review/) | `/code-review` | Single-pass reviews miss architectural P0s — this orchestrates Copilot + parallel subagents |
+| [Code Review](code-review/) | `/code-review` | Single-pass, same-model reviews miss architectural P0s — this sizes review to risk, adds an independent reviewer and binds every review to a commit |
 | [Eval Integrity](eval-integrity/) | `/eval-integrity` | Benchmark numbers get dismissed in review — this audits an eval repo across 7 credibility dimensions |
 | [Reconcile](reconcile/) | `/reconcile` | Parallel sessions cause state drift — this detects it |
 | [SSOT Check](ssot-check/) | `/ssot-check` | Facts hand-copied across docs drift — this tracks the canonical value and audits every copy |
@@ -111,7 +111,7 @@ Includes setup guide with the required file structure and minimal starter templa
 
 ### [Code Review](code-review/)
 
-Multi-agent orchestrator for code-PR review. Spawns Copilot plus parallel subagents (adversarial, operational, reference-comparison) sized to PR risk, with stale-finding triage and a hard 2-round iteration cap. Built because line-level review consistently misses architectural failures (Vercel `maxDuration`, persistent-replay vectors, missing retry budgets) that only surface when a reviewer is asked the right operational question.
+Risk-tiered orchestrator for code-PR review. Sets a tier from what the PR changes, then runs an independent reviewer from a different model family alongside Copilot and parallel subagents (adversarial, operational, reference-comparison). Findings are verified against the files, every review is bound to the commit it saw, and Copilot is capped at two rounds. Built because line-level review consistently misses architectural failures (Vercel `maxDuration`, persistent-replay vectors, missing retry budgets) that only surface when a reviewer is asked the right operational question.
 
 Use for: high-stakes PRs touching auth, payment, crypto, deploy configs, or external SDK integrations. Skip for typos and trivial changes.
 
