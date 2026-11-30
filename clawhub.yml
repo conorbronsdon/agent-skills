@@ -35,13 +35,13 @@
 skills:
   - slug: skill-creator
     name: Skill Creator
-    version: 1.0.1
+    version: 1.0.2
     categories: [development, agents]
     topics: [agent-skills, scaffolding, claude-code, meta]
 
   - slug: code-review
     name: Code Review
-    version: 1.0.1
+    version: 1.1.0
     categories: [development]
     topics: [code-review, pull-requests, subagents, ci]
 
