@@ -4,7 +4,7 @@ Three paste-ready templates. Fill in the bracketed slots before spawning. Spawn 
 
 Every prompt:
 - Names the repo path, branch, commit SHA at HEAD, and the files in scope.
-- Asks for a confidence rating + critical findings first.
+- Asks for the finding count first, then findings tagged Critical, Important or Nit, each with a confidence rating.
 - Caps report length at ~500 words.
 - Forbids gold-plating (no "consider also adding tests" unless tests are the actual risk).
 
