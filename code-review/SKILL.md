@@ -75,7 +75,7 @@ A fresh instance of the same family, started with no shared context and no tools
 claude -p --model <model> --tools "" --setting-sources "" --no-session-persistence < packet.md > review.md
 ```
 
-`--setting-sources ""` keeps your own settings, hooks and MCP servers out of the reviewer's context, so it sees the packet and nothing else.
+`--setting-sources ""` keeps your own settings, hooks and MCP servers out of the reviewer's context, so it sees the packet and nothing else. That means the packet has to carry the whole diff. If the diff is too large to fit, give the reviewer read-only tools (read, search, `git show` at the head) and name them explicitly, because an unspecified tool list usually means every tool.
 
 **The lenses.** Three angles that empirically work. Pick by risk shape:
 
@@ -134,7 +134,8 @@ Review receipt
 - Head: <full SHA the reviewer saw>
 - Independent of the authors: yes / no (same family)
 - Verdict: clean | changes needed
-- Findings: <count by severity>; verified against files: <count>
+- Findings: <count by severity>
+- Verified against the files: <N of M confirmed>; not reproduced: <list, or "none">
 - Not covered: <files or context the reviewer could not see, or "nothing">
 ```
 
