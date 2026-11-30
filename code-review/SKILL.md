@@ -143,6 +143,8 @@ A failed, empty or timed-out attempt is not a review. Record it as attempted and
 
 Before calling a PR ready, check three things against the current head SHA: the tier's independent review has a receipt for that SHA, no verified Critical or Important finding is open, and the repository's own checks ran on that same SHA. If any of the three names an older commit, the PR is not ready yet.
 
+For the third check, [merge-evidence](https://github.com/conorbronsdon/merge-evidence) runs a repository's checks on one exact commit and writes a receipt naming the head it tested. Any runner that records the head SHA works.
+
 ---
 
 ## Step 7: When NOT to Use This Skill
