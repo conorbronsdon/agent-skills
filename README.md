@@ -206,7 +206,7 @@ Skills built standalone:
 
 - **[repo-audit](https://github.com/conorbronsdon/repo-audit)** — Check a repo's claims against its own code, or get it ready to open-source
 - **[agent-memory-kit](https://github.com/conorbronsdon/agent-memory-kit)** — Capture, recall, and a read-only curator that finds rot in agent memory
-- **[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)** — Catch and fix AI writing patterns (74 pattern categories)
+- **[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)** — Catch and fix AI writing patterns (77 pattern categories)
 - **[demo-gif-skill](https://github.com/conorbronsdon/demo-gif-skill)** — Add a reproducible demo GIF to any repo's README
 
 Elsewhere:
