@@ -11,7 +11,8 @@ name: Publish to ClawHub
 # Changing a skill without bumping its manifest version does not ship, and the
 # run logs a warning naming the skill, so that is visible rather than silent.
 #
-# Setup (once): add a CLAWHUB_TOKEN repository secret. Get it from a machine
+# Setup (once): add CLAWHUB_TOKEN as a secret on the release environment, not
+# as a repository secret. Get it from a machine
 # where `clawhub login` has been completed:
 #
 #     clawhub token
@@ -19,7 +20,7 @@ name: Publish to ClawHub
 # It is a long-lived bearer token with publish rights to the conorbronsdon
 # handle, stored in plaintext at %APPDATA%\clawhub\config.json (POSIX:
 # ~/.config/clawhub/config.json). Rotate with `clawhub logout && clawhub login`
-# and update the secret. Never echo it — the publish job masks it as a secret,
+# and update the release environment secret. Never echo it — the publish job masks it as a secret,
 # but a `set -x` or a `clawhub token` call in a step would defeat that.
 
 on:
@@ -99,6 +100,7 @@ jobs:
   publish:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       contents: read
     steps:
