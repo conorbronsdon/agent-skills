@@ -22,34 +22,35 @@ When running multiple Claude Code sessions in parallel (especially with worktree
 ### 0. Detect the default branch
 
 ```bash
-git rev-parse --git-dir >/dev/null 2>&1 || { echo "not a git repository — nothing to reconcile"; exit 0; }
+git rev-parse --git-dir >/dev/null 2>&1 || { echo "not a git repository — skipping branch checks only"; exit 0; }
 DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
 DEFAULT=${DEFAULT:-main}   # no remote configured — fall back and say so in the report
 ```
 
-### 1. Scan recent commit history across all branches
+### 1. Inventory changes since the last complete review
+
+Read the last approved reconciliation receipt from the project state directory, if present. Use its full commit per ref. Enumerate local heads and worktrees, including detached ones.
 
 ```bash
-git log --all --oneline --since="24 hours ago" --graph
+git for-each-ref --format='%(refname) %(objectname)' refs/heads/
+git worktree list --porcelain
 ```
 
-Look for:
-- Multiple branches touching the same files
-- Commits on branches that haven't been merged
-- Conflicting changes (same file modified differently on different branches)
+For each tip with a known ancestor checkpoint, inspect `git log --name-status "$checkpoint..$tip"`. For new refs, rewritten history or a first run, compare from the merge base with the default ref. Include the default side of each comparison. Note missing refs and gaps. Never use a time window as a completeness guarantee.
+
+For each worktree inspect `git -C "$worktree" status --porcelain --untracked-files=all`, staged and unstaged diffs separately. Include untracked path collisions. Mark inaccessible worktrees unknown. Outside Git continue with state checks only.
 
 ### 2. Check for file-level conflicts
 
-For each file modified on multiple branches, diff the versions:
+For each pair sharing changed paths, resolve the common ancestor and inspect both sides relative to it. Use full commit IDs for left and right.
 
 ```bash
-git diff "$DEFAULT"..<branch> -- <file>
+base=$(git merge-base "$left" "$right") || exit 1
+git diff --find-renames "$base" "$left" -- "$file"
+git diff --find-renames "$base" "$right" -- "$file"
 ```
 
-Flag files where:
-- Both branches modified the same lines (merge conflict risk)
-- One branch deleted what another modified
-- Timestamps or "Last Updated" fields diverged
+Include outstanding working changes from step 1. Distinguish identical edits, disjoint changes, overlapping hunks, rename/delete conflicts and contradictory state. If no common base exists, mark the pair unresolved. A shared filename alone is insufficient evidence.
 
 ### 3. Check state file consistency
 
@@ -90,6 +91,8 @@ PROPOSED FIXES:
 
 OVERALL: [CLEAN / N issues found]
 ```
+
+Return a proposed receipt with date, full ref tips, worktree paths, unresolved findings and coverage gaps. Preserve unresolved items on the next scan. Only persist a checkpoint after a complete review, unchanged tips and explicit authorization. Keep the prior checkpoint for partial scans.
 
 ### 6. Apply fixes (with approval only)
 

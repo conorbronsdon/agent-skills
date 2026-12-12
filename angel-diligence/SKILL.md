@@ -62,9 +62,15 @@ If subagents are unavailable, run the three angles sequentially in the main thre
 Before writing the memo, audit the subagent reports. Subagent output is unverified input.
 
 - Spot-check the 3-5 highest-stakes claims by fetching the cited URL yourself. Highest-stakes means: any claim that would change the verdict scaffold if it turned out false. In practice that is prior exits, named customers, funding amounts and valuation, headline revenue or usage numbers, and anything a subagent upgraded from "claimed" to "verified." If the page does not support the claim, demote it to "could not verify."
-- Strip any claim that arrived without a URL.
+- Strip public research claims that arrived without a URL.
 - Check dates: flag any load-bearing fact older than 6 months as possibly stale.
 - Cross-check contradictions between subagents (e.g., team page headcount vs LinkedIn count) and report the discrepancy rather than picking one.
+
+### Evidence ledger and follow-up
+
+Use one row per material claim with ID, as-of date, exact unit and definition, source owner, public locator or private input label, independence group, status and what would disprove it. Collapse articles derived from the same announcement. Keep conflicting values side by side until time window, scope and definitions match. A user-supplied private term is a labeled input, never an independently verified public fact. Apply the URL requirement to public research. Omit private inputs entirely during public-only reviews.
+
+When given a previous memo, compare by claim ID and mark new, unchanged, superseded, contradicted or still unknown. Explain which changes affect the open questions. Keep the original memo intact. Include the ledger under Sources, with no private material in any external tool.
 
 ### Step 5: Write the memo
 

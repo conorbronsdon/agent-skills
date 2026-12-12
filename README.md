@@ -20,11 +20,15 @@ Production-tested agent skills. Drop-in markdown files that teach a coding agent
 
 These are patterns I built for my own daily work and generalized for anyone to use. They work with Claude Code out of the box, install into Codex, Cursor, and OpenCode with one flag (see [Other agents](#other-agents)), and follow the [agentskills.io](https://agentskills.io) standard where applicable. The through-line is trust infrastructure for agents — mostly its proportionate-review leg: review scaled to what a mistake would cost, from a quick drift check after parallel sessions to a full adversarial multi-agent pass before a high-stakes merge.
 
+## Field skills
+
+[Eight additional workflows](field-skills/README.md) cover interview prep, content repurposing, fact checking, decision reviews, repository health, context diagnostics, skill audits and behavior tests. They use a separate installer and are outside the nine-skill ClawHub manifest. Preview the destination with `python3 field-skills/install.py /path/to/project/.agents/skills --dry-run`.
+
 ## At a Glance
 
 | Skill | Commands | What it solves |
 |-------|----------|---------------|
-| [Session Management](session-management/) | `/start`, `/end`, `/update`, `/today` | Claude Code has no memory between sessions — this adds it |
+| [Session Management](session-management/) | `/session-management start` (also end, update, today) | Claude Code has no memory between sessions — this adds it |
 | [Code Review](code-review/) | `/code-review` | Single-pass, same-model reviews miss architectural P0s — this sizes review to risk, adds an independent reviewer and binds every review to a commit |
 | [Eval Integrity](eval-integrity/) | `/eval-integrity` | Benchmark numbers get dismissed in review — this audits an eval repo across 7 credibility dimensions |
 | [Reconcile](reconcile/) | `/reconcile` | Parallel sessions cause state drift — this detects it |
@@ -66,13 +70,15 @@ Or use the bundled installer, which also handles updates and drift checks agains
 ```bash
 ./install.sh install ssot-check ~/my-project     # copy in
 ./install.sh diff    ssot-check ~/my-project     # what changed upstream since you installed?
-./install.sh update  ssot-check ~/my-project     # refresh
+CONFIRM_UPDATE=yes ./install.sh update ssot-check ~/my-project     # refresh
 TARGET_SCOPE=user ./install.sh install reconcile # install to the user-level skills dir
 ```
 
+Diff exits 0 for identical copies and 1 for differences. An update that changes files requires `CONFIRM_UPDATE=yes` after reviewing the diff. The previous directory is kept next to the skills root. Its path is printed during the update.
+
 ### Other agents
 
-Every skill here is plain markdown with no Claude-specific syntax, so it runs anywhere that reads a skill file as a procedure. The installer knows where each agent looks:
+The procedures use Markdown. Some frontmatter and invocation options are specific to Claude Code. Installing a directory alone does not guarantee runtime compatibility. The installer knows where each agent looks:
 
 ```bash
 ./install.sh agents                                    # show the target directories

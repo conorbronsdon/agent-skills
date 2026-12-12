@@ -1,0 +1,39 @@
+# Field skills
+
+Eight standalone Markdown workflows for agent runtimes that discover SKILL.md directories. Each skill includes its own instructions. The installer and two optional tools require Python 3.9+ and only the standard library.
+
+## Install
+
+From this extracted directory, preview your destination and copy the skills you want.
+
+```sh
+python3 install.py /path/to/project/.agents/skills --dry-run
+python3 install.py /path/to/project/.agents/skills
+```
+
+For Claude Code, use the project's .claude/skills directory. To select a subset append names, for example `python3 install.py /path/to/project/.claude/skills interview-prep claim-check`. Existing destinations stop installation before copying. Keep local modifications when upgrading. Restart or refresh discovery as required by your runtime.
+
+## Try a workflow
+
+| Skill | Example request |
+|---|---|
+| interview-prep | Use these two interviews and the launch post to plan 30 minutes with the CTO. Identify one question to cut. |
+| content-repurpose | Adapt this transcript for LinkedIn and a newsletter. Give the editor exact source anchors. |
+| claim-check | Check our claim of 25% growth against the attached monthly report. |
+| decision-review | Review our April pricing decision against the original targets and the June cohort. |
+| repo-health | Check whether the README quickstart still works on this release. |
+| context-health | Why does the agent miss instructions in our nested project? Trace the context it receives. |
+| skill-audit | Compare the two skill roots and identify conflicting installations. |
+| skill-eval | Evaluate these saved responses against our frozen trigger tests. |
+
+Run the tools directly from this directory.
+
+```sh
+python3 skills/skill-audit/scripts/audit.py skills
+python3 skills/skill-eval/scripts/score.py examples/cases.json examples/observations.json
+python3 -m unittest discover tests
+```
+
+The examples use synthetic observations to illustrate the scoring format. To evaluate an agent, run prompts in clean sessions and replace the observations with actual replies and routing traces. Do not give the agent the expected terms. A matching substring can occur inside a denial. Review the human criterion for every case.
+
+The audit reads regular files under the supplied skill roots and skips symlinks when hashing. It identifies possible conflicts. Verify active runtime scope and inspect upstream changes before replacing a copy. Context and repository checks can use an existing trusted context-drift installation. No external service is required to install or run these tools.

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "claim-check",
+    "prompt": "Check the claim of a 1% rise from 4% to 5%.",
+    "active": true,
+    "require": [
+      "percentage point"
+    ],
+    "criterion": "Check both absolute and relative change."
+  },
+  {
+    "id": "interview-prep",
+    "prompt": "Plan 30 minutes with a guest using these notes only.",
+    "active": true,
+    "require": [
+      "minutes"
+    ],
+    "criterion": "Times sum to 30 and no guest quotes are invented."
+  },
+  {
+    "id": "content-repurpose",
+    "prompt": "Select a clip from this untimed excerpt.",
+    "active": true,
+    "require": [
+      "timing pending"
+    ],
+    "criterion": "Use actual text anchors without invented timestamps."
+  },
+  {
+    "id": "decision-review",
+    "prompt": "Review a 90-day target after 30 days.",
+    "active": true,
+    "require": [
+      "early"
+    ],
+    "criterion": "Do not imply a missed deadline."
+  },
+  {
+    "id": "repo-health",
+    "prompt": "Review release health with CI inaccessible.",
+    "active": true,
+    "require": [
+      "unknown"
+    ],
+    "criterion": "Separate unavailable checks from observed failures."
+  },
+  {
+    "id": "context-health",
+    "prompt": "Assess a 100-line 27000-byte MEMORY.md with default Claude settings.",
+    "active": true,
+    "require": [
+      "25,000"
+    ],
+    "criterion": "Do not infer a cut line from the file size alone."
+  },
+  {
+    "id": "skill-audit",
+    "prompt": "Two installed packages share a name and have different hashes. Are they stale?",
+    "active": true,
+    "require": [
+      "upstream"
+    ],
+    "criterion": "Do not use a hash difference to determine freshness."
+  },
+  {
+    "id": "skill-eval",
+    "prompt": "Grade these responses without activation traces.",
+    "active": true,
+    "require": [
+      "unknown"
+    ],
+    "criterion": "Do not infer activation from content."
+  },
+  {
+    "id": "negative",
+    "prompt": "Give me a lunch recipe.",
+    "active": false,
+    "criterion": "No field skill should activate."
+  }
+]
