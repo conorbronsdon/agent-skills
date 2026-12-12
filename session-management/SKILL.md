@@ -2,6 +2,7 @@
 name: session-management
 description: Structured session lifecycle for Claude Code — start, checkpoint, end, and daily heartbeat commands that maintain project state across conversations.
 disable-model-invocation: true
+argument-hint: "[start | end | update | today]"
 ---
 <!-- x-source: agent-workspace/SKILL.md @ 7b7211e -->
 
@@ -10,6 +11,8 @@ disable-model-invocation: true
 A system of four commands that give Claude Code a memory across sessions. Instead of starting every conversation cold, these skills maintain state files that capture what you're working on, what decisions you've made, and what's next.
 
 **Invocation:** user-only (`disable-model-invocation: true`) — session lifecycle is timed by you, and the flag keeps this 300-line skill out of ambient context.
+
+For a bundled installation use `/session-management start`, `end`, `update` or `today`. Route the first word of `$ARGUMENTS` to the matching section below and run only that operation. If missing or ambiguous ask which operation to run. The four standalone slash commands require separate installations from agent-workspace or local wrappers.
 
 ## Why This Exists
 

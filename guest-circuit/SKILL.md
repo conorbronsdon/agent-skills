@@ -8,7 +8,7 @@ argument-hint: "[guest-name] [anchor-fact]"
 
 Before you pitch a prospective guest, answer two questions. Where have they already podcasted? And what has nobody asked them yet?
 
-The first gates the booking decision. Someone on ten shows this quarter is podcast-receptive and easy to book. Someone on zero shows may need a warmer path than a cold email. The second shapes the pitch. Inviting a guest to retell the story they told three shows ago wastes the slot and bores their audience overlap with yours.
+The first gates the booking decision. Someone on ten shows this quarter has recent experience but may still be hard to book. Someone on zero shows may need a warmer path than a cold email. The second shapes the pitch. Inviting a guest to retell the story they told three shows ago wastes the slot and bores their audience overlap with yours.
 
 This skill maps the circuit and produces a report you can act on: appearance timeline, the "stump speech" they repeat everywhere, the angles no show has claimed, and a one-paragraph pitch built on the gap.
 
@@ -79,13 +79,15 @@ Guests promote their own appearances. Check:
 
 For every appearance, capture: show name, episode title, publish date, link, and an audience signal if it is cheap to get (show episode count, known network, YouTube view count on the episode). Do not deep-research show size. A rough signal is enough.
 
-Dedupe across modalities by episode link or show + title. Keep the best-sourced entry.
+Group by recording. Match stable episode IDs, then compare participants, dates, duration and shared passages for renamed syndications, clips and rereleases. Keep alternate links under the original. Count a recording once and flag ambiguous matches.
 
 ---
 
 ## Step 3: Content Map
 
-Take the 3-5 most recent or most prominent appearances, preferring those from the last 18 months. Older episodes stay in the timeline but say little about the current stump speech; people retire stories. For each, fetch the episode page or show notes. Show notes suffice. Do NOT fetch or summarize full transcripts; that is slow and the notes already list topics.
+Take the 3-5 most recent or most prominent appearances, preferring those from the last 18 months. Older episodes stay in the timeline but say little about the current stump speech; people retire stories. For each, fetch the episode page or show notes. Default quick mode uses show notes and treats repeated topics as tentative leads. In deep or interview mode inspect relevant passages of available transcripts, recording speaker, timestamp and link. Distinguish shared prompts from repeated answers and dated changes of view. Never claim a story was told solely from a topic label.
+
+For each proposed gap give the number of distinct recordings examined and how many had transcripts. Use “absent from reviewed passages” or “absent from notes” as appropriate. In interview mode append a timed host outline with an opener, evidence-based follow-ups and questions to skip, using interview-prep when available.
 
 Extract:
 - **Topics covered** per episode.
@@ -139,7 +141,7 @@ These are hard requirements, not style preferences:
 1. **Every appearance must be backed by a fetched page.** Model memory invents podcasts and misdates real ones. If you did not fetch a page (or get an index record) confirming the appearance, it does not go in the timeline.
 2. **"Could not verify" is a real bucket.** A search snippet that mentions the person and a show is a lead, not a confirmed appearance. List unconfirmed leads separately and label them.
 3. **Date everything.** Appearances, sources, and the report itself.
-4. **A thin circuit is a finding, not a failure. But bound the claim by your coverage.** Podcast Index misses YouTube-only shows and many small feeds; web search misses badly titled episodes. Zero findings means "no appearances found in indexed and searchable sources," never "they have not done podcasts." The inference runs one way: a busy circuit proves receptiveness; an empty one does not prove its absence. Report a thin circuit plainly with that coverage caveat, then pivot: map their writing, conference talks, and interviews in text media instead. That report is just as useful for outreach; it changes the pitch from "another podcast" to "your first real podcast conversation about X."
+4. **A thin circuit is a finding, not a failure. But bound the claim by your coverage.** Podcast Index misses YouTube-only shows and many small feeds; web search misses badly titled episodes. Zero findings means "no appearances found in indexed and searchable sources," never "they have not done podcasts." The inference runs one way: a busy circuit suggests receptiveness; an empty one does not prove its absence. Report a thin circuit plainly with that coverage caveat, then pivot: map their writing, conference talks, and interviews in text media instead. That report is just as useful for outreach; it changes the pitch from "another podcast" to "your first real podcast conversation about X."
 
 ---
 

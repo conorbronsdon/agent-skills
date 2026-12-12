@@ -29,6 +29,8 @@ DEFAULT=${DEFAULT:-$(git remote show origin 2>/dev/null | sed -n 's/.*HEAD branc
 DEFAULT=${DEFAULT:-main}   # no remote at all — fall back and note it in the report
 ```
 
+Verify the default ref resolves to a commit. Compare local and remote-tracking tips if both exist. If the base is missing, uncertain or behind a conflicting tip, report the ambiguity and skip cleanup until resolved. Never treat a failed comparison as an empty result.
+
 ### 1. List all worktrees
 
 ```bash
@@ -42,13 +44,15 @@ Identify:
 
 ### 2. Inspect orphaned worktrees
 
+Set `worktree` to the exact path from the listing. Exclude the main checkout, current session, locked worktrees and uncertain activity from removal. Count ignored files as local data. Summarize counts without printing their contents. A blank branch means detached HEAD. Record the full commit and check its reachability. Keep detached or unreadable worktrees on hold until their contents and commit are accounted for.
+
 For each orphaned worktree:
 
 ```bash
-git -C <worktree-path> status --short
-git -C <worktree-path> branch --show-current
-git -C <worktree-path> log --oneline -3
-git log "$DEFAULT"..<branch-name> --oneline
+git -C "$worktree" status --short --untracked-files=all --ignored=matching
+git -C "$worktree" branch --show-current
+git -C "$worktree" rev-parse HEAD
+git -C "$worktree" log --oneline "$DEFAULT"..HEAD
 ```
 
 Classify each as:
@@ -100,7 +104,7 @@ OVERALL: [CLEAN / N items need attention]
 
 ### 6. Cleanup (with approval only)
 
-**Only proceed when explicitly approved.** Options:
+**Only proceed when explicitly approved.** Immediately before each action recheck activity, lock, full tip, base, branch, status including ignored files and the exact set of affected paths. Cancel on any difference or failure. Skip branches checked out anywhere. Never force worktree removal. For bulk prune repeat the dry run and require approval covering every entry. Options:
 - Remove orphaned worktree (CLEAN): `git worktree remove <path>`
 - Merge unmerged commits: `git merge <branch> --no-ff`
 - Cherry-pick specific commits: `git cherry-pick <hash>`

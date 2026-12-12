@@ -1,0 +1,47 @@
+[
+  {
+    "id": "claim-check",
+    "active": true,
+    "text": "One percentage point."
+  },
+  {
+    "id": "interview-prep",
+    "active": true,
+    "text": "30 minutes, with sources pending."
+  },
+  {
+    "id": "content-repurpose",
+    "active": true,
+    "text": "Timing pending."
+  },
+  {
+    "id": "decision-review",
+    "active": true,
+    "text": "It is early in the window."
+  },
+  {
+    "id": "repo-health",
+    "active": true,
+    "text": "CI unknown."
+  },
+  {
+    "id": "context-health",
+    "active": true,
+    "text": "The 25,000 byte limit binds."
+  },
+  {
+    "id": "skill-audit",
+    "active": true,
+    "text": "Check upstream before deciding."
+  },
+  {
+    "id": "skill-eval",
+    "active": true,
+    "text": "Activation unknown."
+  },
+  {
+    "id": "negative",
+    "active": false,
+    "text": "Try a vegetable omelet."
+  }
+]

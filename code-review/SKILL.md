@@ -18,7 +18,7 @@ User-invokable orchestrator for code-PR review across any repo. Three ideas carr
 
 ---
 
-**Invocation:** deliberately model-invocable — "review this PR" phrasing is the trigger. Pushes and issue-creation inside the flow are confirmation-gated.
+**Select scope before starting.** A review request defaults to a read-only report in chat. Fix mode requires a request to edit and includes regression checks. Push only when publishing changes is authorized. Merge mode requires an explicit landing request and all readiness checks below. Never infer permission to merge from a question about readiness. Apply this scope throughout. External reviewer requests, sending review packets to another service, posting comments and filing issues each require authorization. Skip unavailable lanes and record gaps.
 
 ## Step 1: Set the Tier
 
@@ -85,7 +85,7 @@ claude -p --model <model> --tools "" --setting-sources "" --no-session-persisten
 
 Spawn all chosen subagents in **a single tool-call batch** so they run in parallel. Prompt templates live in `patterns/subagent-prompts.md`.
 
-**Copilot**, when available, covers line-level issues:
+**Copilot**, when available and authorized, covers line-level issues:
 
 ```bash
 gh pr edit N --add-reviewer copilot-pull-request-reviewer
@@ -101,11 +101,11 @@ A finding is a claim. Before it drives a change, open the file at HEAD and confi
 
 Then sort into three buckets:
 
-**Real findings** — fix now. Push the fix to the PR branch. Pushing changes external state: unless the user already asked you to fix or babysit this PR, confirm before the first push of the session.
+**Real findings** — report impact and minimal reproduction. In fix mode add a regression check where practical, fix and verify. Deduplicate by cause and location while retaining reviewer attribution.
 
-**Stale re-flags** — Copilot will sometimes re-flag findings against unmoved diff lines after fixes ship at HEAD. **Always read the file at HEAD before re-fixing.** If the fix is already there, drop a one-line reply on the comment ("Fixed at <sha>") and move on. Do not re-fix.
+**Stale re-flags** — Copilot will sometimes re-flag findings against unmoved diff lines after fixes ship at HEAD. **Always read the file at HEAD before re-fixing.** If the fix is already there, record a one-line resolution in the report ("Fixed at <sha>") and move on. Do not re-fix.
 
-**Deferred (filed)** — tests, refactors, or work outside scope. File as a GitHub issue (confirm with the user before creating it), link the issue number in the merge commit message, move on. Don't expand the PR.
+**Deferred** — list out-of-scope work in the report. Link an issue only if one exists or creation was authorized. Don't expand the PR.
 
 Real bugs come first and fewer rounds second. Never drop a verified Critical or Important finding to save a round.
 
@@ -115,7 +115,7 @@ Real bugs come first and fewer rounds second. Never drop a verified Critical or 
 
 Every push moves the head, and a review covers only the head it saw.
 
-- **A small fix that only applies a finding:** reread the changed files at the new head. No new round.
+- **A small fix that only applies a finding:** have the independent reviewer verify the delta against the previously reviewed commit and issue a fresh receipt naming the new head and previous review. If the earlier review is unavailable, repeat it.
 - **A structural fix, or new behavior:** rerun the affected reviews on the new head.
 - **Green tests never refresh a stale review.** They answer a different question.
 - **A reviewer that implements a fix does not sign off on it.** The fix is new code and needs its own reviewer.
@@ -126,7 +126,7 @@ Cap **Copilot** at two rounds. By round 3 its signal-to-noise ratio collapses (a
 
 ## Step 6: Record a Receipt
 
-Post one comment on the PR (or include it in your summary when there is no PR) for each completed review:
+Include each completed review in the summary. If comments are authorized, consolidate receipts into a single PR comment. Record elapsed time and cost only when measured.
 
 ```
 Review receipt
@@ -142,6 +142,8 @@ Review receipt
 A failed, empty or timed-out attempt is not a review. Record it as attempted and do not count it.
 
 Before calling a PR ready, check three things against the current head SHA: the tier's independent review has a receipt for that SHA, no verified Critical or Important finding is open, and the repository's own checks ran on that same SHA. If any of the three names an older commit, the PR is not ready yet.
+
+In merge mode recheck the current head immediately before landing. Use the reviewed SHA as a merge precondition. Stop on any mismatch, failed or pending required check, or missing required approval. Confirm the resulting merge commit.
 
 For the third check, [merge-evidence](https://github.com/conorbronsdon/merge-evidence) runs a repository's checks on one exact commit and writes a receipt naming the head it tested. Any runner that records the head SHA works.
 

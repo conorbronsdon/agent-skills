@@ -51,13 +51,14 @@ dest_root() {
     echo "supported: claude codex cursor opencode generic" >&2
     exit 1
   }
-  project=${dirs%% *}; user=${dirs##* }
+  project=${dirs%% *}; user=${dirs#* }
   if [ "${TARGET_SCOPE:-project}" = "user" ]; then echo "$user"
   else echo "$target/$project"; fi
 }
 
 require_skill() {
   [ -n "$skill" ] || usage
+  case "$skill" in */*|.|..) echo "expected one skill name" >&2; exit 2 ;; esac
   [ -f "$HERE/$skill/SKILL.md" ] || { echo "unknown skill: $skill"; echo "available:"; echo "$SKILLS" | sed 's/^/  /'; exit 1; }
 }
 require_target() {
@@ -72,7 +73,7 @@ case "$cmd" in
   agents)
     for a in claude codex cursor opencode generic; do
       dirs=$(agent_dirs "$a")
-      printf '%-10s project: %-18s user: %s\n' "$a" "${dirs%% *}" "${dirs##* }"
+      printf '%-10s project: %-18s user: %s\n' "$a" "${dirs%% *}" "${dirs#* }"
     done ;;
   install|update)
     require_skill; require_target
@@ -83,9 +84,35 @@ case "$cmd" in
     if [ "$cmd" = "install" ] && [ -d "$dest" ]; then
       echo "$skill already installed at $dest — use update (or diff first)"; exit 1
     fi
-    mkdir -p "$(dest_root)"
-    rm -rf "$dest"
-    cp -r "$HERE/$skill" "$dest"
+    root=$(dest_root)
+    mkdir -p "$root"
+    if [ -L "$dest" ] || { [ -e "$dest" ] && [ ! -d "$dest" ]; }; then
+      echo "expected a regular skill directory at $dest" >&2; exit 2
+    fi
+    if [ "$cmd" = update ]; then
+      if diff -qr "$dest" "$HERE/$skill" >/dev/null; then
+        echo "in sync"; exit 0
+      else
+        status=$?
+        [ "$status" = 1 ] || exit "$status"
+      fi
+      if [ "${CONFIRM_UPDATE:-}" != yes ]; then
+        echo "copies differ; review diff, then rerun with CONFIRM_UPDATE=yes" >&2
+        exit 1
+      fi
+    fi
+    stage=$(mktemp -d "$root/.stage.XXXXXXXX")
+    cp -R "$HERE/$skill" "$stage/new"
+    if [ "$cmd" = update ]; then
+      backup=$(mktemp -d "$root/../skill-backup.XXXXXXXX")
+      mv "$dest" "$backup/$skill"
+      echo "previous copy: $backup/$skill"
+    fi
+    if ! mv "$stage/new" "$dest"; then
+      if [ "$cmd" = update ]; then mv "$backup/$skill" "$dest"; fi
+      exit 2
+    fi
+    rmdir "$stage"
     echo "$cmd complete: $dest"
     echo "collection version: $(git -C "$HERE" rev-parse --short HEAD 2>/dev/null || echo unknown)" ;;
   diff)
@@ -95,8 +122,9 @@ case "$cmd" in
     if diff -ru "$dest" "$HERE/$skill"; then
       echo "in sync"
     else
-      echo
+      status=$?
       echo "(left = installed copy, right = collection)"
+      exit "$status"
     fi ;;
   uninstall)
     require_skill; require_target
