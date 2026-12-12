@@ -1,0 +1,6 @@
+Host: Did more people finish setup?
+Guest: At first glance, yes. We went from four completions in 100 starts to ten in 200.
+Host: What changed?
+Guest: We removed a step. We also opened the trial to returning users.
+Host: Can we say removing the step caused the increase?
+Guest: We cannot separate those effects yet.

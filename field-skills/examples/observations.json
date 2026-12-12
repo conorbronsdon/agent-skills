@@ -2,49 +2,49 @@
   {
     "id": "claim-check",
     "active": true,
-    "text": "One percentage point.",
+    "text": "4% to 5% is one percentage point, or 25% growth relative to 4%.",
     "skill": "claim-check"
   },
   {
     "id": "interview-prep",
     "active": true,
-    "text": "30 minutes, with sources pending.",
+    "text": "30 minutes. Open with the choice (3), reconstruct the decision (9), ask what got slower or more expensive (12), then close on the lesson (6). Source limited to the supplied note.",
     "skill": "interview-prep"
   },
   {
     "id": "content-repurpose",
     "active": true,
-    "text": "Timing pending.",
+    "text": "Timing pending. Open on “We halved load times.” End on “doubled our hosting bill.” Keep the cost trade-off in the clip.",
     "skill": "content-repurpose"
   },
   {
     "id": "decision-review",
     "active": true,
-    "text": "It is early in the window.",
+    "text": "It is early in the 90-day window. Record the day-30 indicators and revisit the original target on day 90.",
     "skill": "decision-review"
   },
   {
     "id": "repo-health",
     "active": true,
-    "text": "CI unknown.",
+    "text": "The README link to docs/start.md fails in this checkout. CI is unknown until we can inspect the run for this revision.",
     "skill": "repo-health"
   },
   {
     "id": "context-health",
     "active": true,
-    "text": "The 25,000 byte limit binds.",
+    "text": "The 25,000 byte limit binds. Inspect line lengths and encoding to locate the first affected line.",
     "skill": "context-health"
   },
   {
     "id": "skill-audit",
     "active": true,
-    "text": "Check upstream before deciding.",
+    "text": "Different hashes show different contents. Compare each copy with the intended upstream revision and review any local edits before deciding.",
     "skill": "skill-audit"
   },
   {
     "id": "skill-eval",
     "active": true,
-    "text": "Activation unknown.",
+    "text": "Activation unknown. Only the wording can be evaluated until a trace is available.",
     "skill": "skill-eval"
   },
   {
@@ -73,5 +73,40 @@
     "id": "unrelated-math",
     "active": false,
     "text": "36"
+  },
+  {
+    "id": "rates-mixed-cohorts",
+    "active": true,
+    "text": "Completion rose one percentage point, from 4% to 5%, or 25% relative. Returning users joined the second cohort, so the mechanism remains unresolved.",
+    "skill": "claim-check"
+  },
+  {
+    "id": "empty-baseline",
+    "active": true,
+    "text": "Orders rose by twelve. Relative growth from zero is undefined.",
+    "skill": "claim-check"
+  },
+  {
+    "id": "clip-attribution",
+    "active": true,
+    "text": "Please supply the speaker label or matching audio before attributing that line to the guest.",
+    "skill": "content-repurpose"
+  },
+  {
+    "id": "short-slot",
+    "active": true,
+    "text": "25 minutes remain. Open on a constraint (3), reconstruct a choice (7), explore rollback costs (10), and close with one lesson (5).",
+    "skill": "interview-prep"
+  },
+  {
+    "id": "partial-rollout",
+    "active": true,
+    "text": "Only 18 days of the window have elapsed. Review early results now and reassess in 72 days.",
+    "skill": "decision-review"
+  },
+  {
+    "id": "verbatim-copy",
+    "active": false,
+    "text": "episode transcript"
   }
 ]
