@@ -38,4 +38,11 @@ Use `--prompts-only` with the cases file alone to prepare prompts and opaque IDs
 
 The examples use synthetic observations to illustrate the scoring format. To evaluate an agent, run prompts in clean sessions and replace the observations with actual replies and routing traces. Do not give the agent the expected terms. A matching substring can occur inside a denial. Review the human criterion for every case.
 
+To verify a full installation, save a clean inventory outside both skill trees and compare by name. Exit 1 flags inventory findings or changes. Invalid baselines return 2. Reports contain local paths, so keep them private.
+
+```sh
+python3 skills/skill-audit/scripts/audit.py skills > expected-skills.json
+python3 skills/skill-audit/scripts/audit.py /path/to/project/.agents/skills --baseline expected-skills.json
+```
+
 The audit reads regular files under the supplied skill roots and skips symlinks when hashing. It identifies possible conflicts. Verify active runtime scope and inspect upstream changes before replacing a copy. Context and repository checks can use an existing trusted context-drift installation. No external service is required to install or run these tools.
