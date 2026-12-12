@@ -1,0 +1,81 @@
+name: Skill checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "21 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: agent-skills
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conorbronsdon/context-drift
+          ref: 6d78a6db19c8bee43986a574fce955cf2a510680
+          path: context-drift
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conorbronsdon/agent-skill-builder
+          ref: 29347886b93b37b5f00dc6d32e5a9bd6784f3f8a
+          path: validator
+          persist-credentials: false
+      - name: Test installer, manifest coverage, tools and saved examples
+        working-directory: agent-skills
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m unittest discover -s field-skills/tests -v
+      - name: Check discovery and load limits
+        working-directory: agent-skills
+        run: |
+          python3 ../validator/scripts/validate_skill.py --profile claude-code $(dirname */SKILL.md) field-skills/skills/*
+          python3 ../validator/scripts/validate_skill.py --profile agentskills field-skills/skills/*
+          python3 ../context-drift/ssot_check.py budget --root .
+
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: agent-skills
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conorbronsdon/context-drift
+          ref: 6d78a6db19c8bee43986a574fce955cf2a510680
+          path: context-drift
+          persist-credentials: false
+      # Compare current upstream documents as data. Only the pinned CLI runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conorbronsdon/agent-workspace
+          ref: main
+          path: agent-workspace
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conorbronsdon/agent-skill-builder
+          ref: main
+          path: agent-skill-builder
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: conorbronsdon/eval-integrity
+          ref: main
+          path: eval-integrity
+          persist-credentials: false
+      - name: Compare adapted skills and exact reference
+        working-directory: agent-skills
+        run: |
+          python3 ../context-drift/ssot_check.py validate -f .ssot.yaml
+          python3 ../context-drift/ssot_check.py vendor -f .ssot.yaml

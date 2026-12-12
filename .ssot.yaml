@@ -1,0 +1,80 @@
+# Independent pins are reviewed adaptations. See docs/drift.md.
+repos:
+  agent-workspace:
+    path: ../agent-workspace
+  agent-skill-builder:
+    path: ../agent-skill-builder
+  eval-integrity:
+    path: ../eval-integrity
+vendored:
+  - name: recover
+    file: recover/SKILL.md
+    sha256: 1f4dfb4bde4decf34df0030816536e61fe08c2ce35e7b632bbac206b58f1c8bd
+    note: "Collection uses fixed paths instead of workspace.yaml."
+    upstream:
+      repo: agent-workspace
+      file: skills/recover/SKILL.md
+      sha256: 95de168aee91598035fb07280dca44043b9c20a6bb7b2f7997bf8b832ae30237
+  - name: reconcile
+    file: reconcile/SKILL.md
+    sha256: 7753cc7ffdebb488dfeec2a95318b809db154cdd29e7d7925775907975dd0293
+    note: "Collection uses fixed paths instead of workspace.yaml."
+    upstream:
+      repo: agent-workspace
+      file: skills/reconcile/SKILL.md
+      sha256: 6c183b0434b215f096630fdbbea405e323a7ade78df1f47cf05a8f697a8ceb01
+  - name: session-start
+    file: session-management/SKILL.md
+    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
+    note: "Four operations share a bundled dispatcher and fixed project layout."
+    upstream:
+      repo: agent-workspace
+      file: skills/start/SKILL.md
+      sha256: ab847b3851ad629d9905d0dfe59564e3e73a6b2f431e5e19390e84c7dfef2f23
+  - name: session-end
+    file: session-management/SKILL.md
+    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
+    note: "Four operations share a bundled dispatcher and fixed project layout."
+    upstream:
+      repo: agent-workspace
+      file: skills/end/SKILL.md
+      sha256: 4a233fa384761173186c825a9295ee4214b065da68633c706dcf3ee5844f1bad
+  - name: session-today
+    file: session-management/SKILL.md
+    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
+    note: "Four operations share a bundled dispatcher and fixed project layout."
+    upstream:
+      repo: agent-workspace
+      file: skills/today/SKILL.md
+      sha256: 8012c96c57da507fb94d98a1a9048e1256f28f275b3710c7d9f965384ef20e97
+  - name: session-update
+    file: session-management/SKILL.md
+    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
+    note: "Four operations share a bundled dispatcher and fixed project layout."
+    upstream:
+      repo: agent-workspace
+      file: skills/update/SKILL.md
+      sha256: b66a395001395c7cbeb5ffc07cf85c9b4da58068461aa9233cd65e61874fe94b
+  - name: skill-creator
+    file: skill-creator/SKILL.md
+    sha256: a69dfd346d45cc925efff64898bab33c51a340b5f9cffeddc0a569456e7fbc84
+    note: "Compact Claude-only creation workflow without migration or review modes."
+    upstream:
+      repo: agent-skill-builder
+      file: SKILL.md
+      sha256: c087af1bdacf216ec94824b6c62804a8584638653a32a5c27d03790e305f34a2
+  - name: eval-integrity
+    file: eval-integrity/SKILL.md
+    sha256: f196bc6aa6060e75c5b959d76b2e48b2802b70a400bb4a10f24db5c7538ed8e2
+    note: "Seven-dimension Markdown audit without the standalone JSON schema."
+    upstream:
+      repo: eval-integrity
+      file: SKILL.md
+      sha256: e8d2cbf942204353bc3aaa209f3ca8a33107884a6be04399b2914d04e42f4a2c
+  - name: frontmatter-reference
+    file: skill-creator/reference.md
+    sha256: 2f78ca56f29db21b897651d6bcde4f2c2c893e944b38216b1f8a02b3c4b9835c
+    note: "Copy the reviewed snapshot verbatim."
+    upstream:
+      repo: agent-skill-builder
+      file: references/claude-code-frontmatter.md

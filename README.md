@@ -20,6 +20,8 @@ Production-tested agent skills. Drop-in markdown files that teach a coding agent
 
 These are patterns I built for my own daily work and generalized for anyone to use. They work with Claude Code out of the box, install into Codex, Cursor, and OpenCode with one flag (see [Other agents](#other-agents)), and follow the [agentskills.io](https://agentskills.io) standard where applicable. The through-line is trust infrastructure for agents — mostly its proportionate-review leg: review scaled to what a mistake would cost, from a quick drift check after parallel sessions to a full adversarial multi-agent pass before a high-stakes merge.
 
+[Skill tests and upstream drift checks](docs/drift.md) run on pull requests and weekly.
+
 ## Field skills
 
 [Eight additional workflows](field-skills/README.md) cover interview prep, content repurposing, fact checking, decision reviews, repository health, context diagnostics, skill audits and behavior tests. They use a separate installer and are outside the nine-skill ClawHub manifest. Preview the destination with `python3 field-skills/install.py /path/to/project/.agents/skills --dry-run`.

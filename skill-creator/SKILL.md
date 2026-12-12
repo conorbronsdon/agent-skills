@@ -2,7 +2,7 @@
 name: skill-creator
 description: Generate a new Claude Code skill from a plain-language description — decides invocation control (disable-model-invocation vs user-invocable), arguments (argument-hint, $ARGUMENTS), and context cost, then scaffolds and tests it.
 ---
-<!-- x-source: agent-skill-builder/SKILL.md @ 9f0a6e8 -->
+<!-- x-source: agent-skill-builder/SKILL.md @ 29347886b93b -->
 
 # skill-creator — Build New Skills Fast
 
@@ -26,7 +26,7 @@ Read:
 
 Ask (or infer from context):
 
-- **Name**: lowercase, hyphenated. The **directory name** under `.claude/skills/` is the command you type; frontmatter `name` is only a display label.
+- **Name**: lowercase, hyphenated. Keep the directory and frontmatter `name` identical. Personal and project skills can be invoked by either name.
 - **Who invokes it** — this is the most important design decision:
   - **User-only** (side effects, or timing the user controls: publish, send, deploy, log) → `disable-model-invocation: true`. Bonus: the description is then *not* loaded into every session — zero ambient context cost.
   - **Claude-only** (background knowledge, not an action) → `user-invocable: false`.
@@ -40,7 +40,7 @@ Ask (or infer from context):
 
 ### 2. Write the description — the context-budget step
 
-- 1–2 sentences, key use case first, third person, containing the words the user would actually say. Target ~250 chars; the listing truncates at 1,536.
+- 1–2 sentences, key use case first, third person, containing the words the user would actually say. Target ~250 chars; the listing truncates at 1,536 characters including `when_to_use` and its separating space.
 - Detail, steps, and edge cases go in the **body** — the body loads only on invocation, so it's nearly free until used. Never pad the description to be "thorough"; that's the anti-pattern that bloats every session.
 - If `disable-model-invocation: true`, Claude never sees the description — write it for the human scanning the `/` menu, and keep it short.
 
@@ -72,7 +72,7 @@ Body structure: short purpose line, "When to Use" bullets, numbered step-by-step
 
 **Before writing, check the target path is clear** — if `.claude/skills/<skill-name>/SKILL.md` already exists, stop and confirm an overwrite rather than clobbering it silently.
 
-`.claude/skills/<skill-name>/SKILL.md` is the whole installation — the directory name becomes the command, supporting files live alongside, and changes hot-reload within a session. No routing stub or registry edit is needed. (`.claude/commands/` files still work, but they're the legacy form.)
+`.claude/skills/<skill-name>/SKILL.md` is the whole installation — keep the command name aligned with the directory, supporting files live alongside, and changes hot-reload within a session. No routing stub or registry edit is needed. (`.claude/commands/` files still work, but they're the legacy form.)
 
 Then follow whatever conventions the host repo has: a changelog entry, a command table in CLAUDE.md, a routing doc. Check before assuming none exist.
 
