@@ -1,6 +1,6 @@
 # Field skills
 
-Eight standalone Markdown workflows for agent runtimes that discover SKILL.md directories. Each skill includes its own instructions. The installer and two optional tools require Python 3.9+ and only the standard library.
+Eight standalone Markdown workflows for agent runtimes that discover SKILL.md directories. Each skill includes its own instructions. The installer and optional tools require Python 3.9+ and only the standard library.
 
 ## Install
 
@@ -25,6 +25,23 @@ For Claude Code, use the project's .claude/skills directory. To select a subset 
 | context-health | Why does the agent miss instructions in our nested project? Trace the context it receives. |
 | skill-audit | Compare the two skill roots and identify conflicting installations. |
 | skill-eval | Evaluate these saved responses against our frozen trigger tests. |
+
+## Worked example — a setup-flow interview
+
+Use the invented [interview](examples/interview.txt) and [excerpts](examples/excerpts.json)
+to verify a clip and its numbers. Run from this directory.
+
+```sh
+python3 skills/content-repurpose/scripts/locate.py examples/interview.txt examples/excerpts.json
+python3 skills/claim-check/scripts/change.py rates 4/100 10/200
+```
+
+The excerpts start on lines 2, 4 and 6. The completion rate went from 4% to
+5%, up one percentage point or 25% relative to the original rate. Returning
+users also joined the trial. Keep that qualification in a clip or headline.
+The transcript supplies no timestamps, so timing is pending.
+
+## Check installations and behavior
 
 Run the tools directly from this directory.
 

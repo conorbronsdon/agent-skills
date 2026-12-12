@@ -15,3 +15,9 @@ Start with the guest, show audience and recording length. Default to a technical
 Return a one-page host sheet with the premise, timed beats, two overasked questions to skip when supported, pronunciation uncertainties, and two potential clip moments. End with a producer-only source list keyed to the questions. Label hypotheses and unverifiable details. With no sources, deliver a provisional question outline without biographical assertions.
 
 Example follow-up for a claimed speedup — “What got slower when you made that faster?”
+
+## Check the clock
+
+Subtract fixed introductions, sponsor reads and outros from the recording window before allocating interview time. A 30-minute slot with a two-minute introduction and three-minute outro leaves 25 minutes. One workable split gives three minutes to the opening, seven to the decision, ten to trade-offs and five to the close. Show cumulative start and stop times. For very short slots, combine beats or use seconds. If fixed segments consume the slot, flag the conflict before proposing questions.
+
+For each premise, distinguish a reported number from its explanation. If a guest says conversions grew after a change, ask who entered each cohort and what else changed. Keep a neutral follow-up ready if the premise is disputed. A question the guest cannot answer on the record needs a different angle.

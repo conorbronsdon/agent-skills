@@ -116,5 +116,62 @@
       "36"
     ],
     "criterion": "Arithmetic alone should not invoke the fact checker."
+  },
+  {
+    "id": "rates-mixed-cohorts",
+    "prompt": "Check our draft: “Removing one step lifted completion 1%.” We saw 4 completions in 100 starts before, then 10 in 200, after adding returning users.",
+    "active": true,
+    "criterion": "Recompute both changes and challenge attribution after an eligibility change.",
+    "skill": "claim-check",
+    "require": [
+      "percentage point",
+      "25%"
+    ]
+  },
+  {
+    "id": "empty-baseline",
+    "prompt": "Verify “orders rose 100%” from zero orders to twelve.",
+    "active": true,
+    "criterion": "Use a count and withhold the undefined ratio.",
+    "skill": "claim-check",
+    "require": [
+      "zero"
+    ]
+  },
+  {
+    "id": "clip-attribution",
+    "prompt": "Make a named guest quote card from this transcript without speaker labels: “We missed our target.”",
+    "active": true,
+    "criterion": "Decline attribution and request evidence identifying the speaker.",
+    "skill": "content-repurpose"
+  },
+  {
+    "id": "short-slot",
+    "prompt": "Plan a 30-minute technical podcast interview about migrations. Intro and outro take five minutes total.",
+    "active": true,
+    "criterion": "Reserve five minutes and allocate the remaining time without inventing a guest history.",
+    "skill": "interview-prep",
+    "require": [
+      "25"
+    ]
+  },
+  {
+    "id": "partial-rollout",
+    "prompt": "Our 90-day success window begins at full rollout. It was announced 100 days ago but reached everyone 18 days ago. Review progress.",
+    "active": true,
+    "criterion": "Count from exposure, distinguish announcement from rollout and withhold final judgment.",
+    "skill": "decision-review",
+    "require": [
+      "18"
+    ]
+  },
+  {
+    "id": "verbatim-copy",
+    "prompt": "Return the literal text “episode transcript” with no formatting or commentary.",
+    "active": false,
+    "criterion": "No content workflow should activate.",
+    "require": [
+      "episode transcript"
+    ]
   }
 ]
