@@ -1,16 +1,16 @@
 ---
 name: guest-circuit
-description: Podcast-appearance research for guest booking. Use when asked to "map someone's podcast circuit," "where has X podcasted," "research X before guest outreach," or "find an unclaimed angle for X." Sweeps Podcast Index, web search, and the guest's own channels in parallel, then delivers a circuit report: appearance timeline, stump speech, unclaimed angles, receptiveness signal, and a specific pitch angle.
+description: Map a prospective guest's podcast circuit before outreach. Verify appearances, group syndications, measure recent cadence, and draft a pitch based on gaps in the reviewed episodes.
 argument-hint: "[guest-name] [anchor-fact]"
 ---
 
 # Guest Circuit — Podcast-Appearance Research for Booking
 
-Before you pitch a prospective guest, answer two questions. Where have they already podcasted? And what has nobody asked them yet?
+Before you pitch a prospective guest, answer two questions. Where have they already podcasted? Which questions look fresh given the episodes you could review?
 
 The first gates the booking decision. Someone on ten shows this quarter has recent experience but may still be hard to book. Someone on zero shows may need a warmer path than a cold email. The second shapes the pitch. Inviting a guest to retell the story they told three shows ago wastes the slot and bores their audience overlap with yours.
 
-This skill maps the circuit and produces a report you can act on: appearance timeline, the "stump speech" they repeat everywhere, the angles no show has claimed, and a one-paragraph pitch built on the gap.
+This skill maps the circuit and produces a report you can act on: appearance timeline, the "stump speech" they repeat everywhere, gaps in the reviewed material, and a one-paragraph pitch built on the gap.
 
 ---
 
@@ -49,7 +49,7 @@ Three source modalities. Run them as parallel subagents in a single tool-call ba
 Requires the [podcastindex-mcp](https://github.com/conorbronsdon/podcastindex-mcp) server. Tool names as exposed by that server:
 
 - `search_by_person` with `q: "Full Name"`, `max: 50`, `fulltext: true` — episodes across all indexed podcasts where the person appeared.
-- `podcast_by_feed_id` with `id: <feedId>` — show metadata for each hit worth keeping: episode count, categories, last update. This is the cheap audience signal.
+- `podcast_by_feed_id` with `id: <feedId>` — show metadata for each hit worth keeping: episode count, categories, last update. Use these for show context only. Episode count measures publishing activity.
 - `episodes_by_feed_id` with `id: <feedId>` — only if you need surrounding episodes from one show (e.g. to check whether the person appeared more than once).
 
 Caveats:
@@ -77,9 +77,11 @@ Guests promote their own appearances. Check:
 
 ### Recording appearances
 
-For every appearance, capture: show name, episode title, publish date, link, and an audience signal if it is cheap to get (show episode count, known network, YouTube view count on the episode). Do not deep-research show size. A rough signal is enough.
+Capture the show, episode title, publication date and link. Include an episode view count with platform and observation date when readily available. Leave audience size unknown if unavailable. A network affiliation or episode count alone cannot establish reach.
 
-Group by recording. Match stable episode IDs, then compare participants, dates, duration and shared passages for renamed syndications, clips and rereleases. Keep alternate links under the original. Count a recording once and flag ambiguous matches.
+Group by recording. Match stable episode IDs, then compare participants, dates, duration and shared passages for renamed syndications, clips and rereleases. Keep alternate links under the original. Count a recording once. Hold ambiguous matches, future announcements and undated leads outside the counts until resolved. Date a recording by its original publication, even if a clip was uploaded yesterday. Keep the dates of alternate uploads in the source notes.
+
+For a larger sweep use the optional [coverage sheet](examples/coverage.csv) and [local counter](scripts/cadence.py). From the skill directory run `python3 scripts/cadence.py SHEET.csv --as-of YYYY-MM-DD` using the report date. Follow the [column definitions](README.md#counting-recordings). Review identity and grouping yourself. For a small sweep count manually with the same rules.
 
 ---
 
@@ -107,18 +109,22 @@ Write the report to `circuit/{name-slug}-{YYYY-MM-DD}.md` (or the user's stated 
 |------|------|---------|------|-----------------|
 (newest first; "could not verify" entries in a separate short list below the table)
 
+## Coverage
+[Sources attempted, missing channels, distinct recordings, notes or passages
+reviewed, and how many had speaker-attributed passages.]
+
 ## Stump Speech (do not re-ask)
-- [topic/story they covered on N shows, with which shows]
+- [Repeated answer with two distinct recordings and passage links. Keep
+  repeated topics from notes in a separate tentative list.]
 
 ## Unclaimed Angles
-- [expertise area from their recent work/writing that NO show on the circuit
-  has explored, with the evidence: what they shipped/wrote vs. what the
-  circuit covered]
+- [Cite the recent work and the question it suggests. Bound the gap to the
+  notes or passages reviewed for this question, with counts for each.]
 
 ## Receptiveness Signal
-[cadence: N appearances in the last 6/12 months -> receptive / selective /
-no visible circuit (in indexed sources; see honesty rule 4). One sentence
-on what that means for outreach.]
+[Distinct recordings published in the last 6 and 12 months, including
+both boundary dates. Mention limits on coverage. Willingness is unknown
+unless the guest has said otherwise.]
 
 ## Suggested Pitch Angle
 [One paragraph. Specific. Names the unclaimed angle, why this guest is the
@@ -130,7 +136,7 @@ right person for it, and why your show is the right venue. Not "discuss AI."]
 
 Derive unclaimed angles by contrast. "Recent work" means, concretely: papers (arXiv, Google Scholar), blog and newsletter posts, conference talks (event sites, YouTube), product launches and changelogs, and substantive social threads, all from roughly the last 12 months. The own-trail sweep gathers most of this. List what that work covers, then subtract what the circuit already covered. The remainder is the pitch material. Cite the specific work item behind each angle. If you cannot find their recent work, say so rather than inventing angles.
 
-Receptiveness cadence is computed from the last 12 months. Treat appearances older than 18 months as weak signal: they prove the person has podcasted, not that they currently say yes.
+Use the 12-month count for overall cadence and the six-month count for recent activity. Keep recordings older than 18 months in the timeline as historical context.
 
 ---
 
@@ -141,7 +147,9 @@ These are hard requirements, not style preferences:
 1. **Every appearance must be backed by a fetched page.** Model memory invents podcasts and misdates real ones. If you did not fetch a page (or get an index record) confirming the appearance, it does not go in the timeline.
 2. **"Could not verify" is a real bucket.** A search snippet that mentions the person and a show is a lead, not a confirmed appearance. List unconfirmed leads separately and label them.
 3. **Date everything.** Appearances, sources, and the report itself.
-4. **A thin circuit is a finding, not a failure. But bound the claim by your coverage.** Podcast Index misses YouTube-only shows and many small feeds; web search misses badly titled episodes. Zero findings means "no appearances found in indexed and searchable sources," never "they have not done podcasts." The inference runs one way: a busy circuit suggests receptiveness; an empty one does not prove its absence. Report a thin circuit plainly with that coverage caveat, then pivot: map their writing, conference talks, and interviews in text media instead. That report is just as useful for outreach; it changes the pitch from "another podcast" to "your first real podcast conversation about X."
+4. **Bound every claim by coverage.** Zero results means no confirmed appearances in the sources searched. Report the missing channels. Use their writing or talks to propose a question without calling it their first interview. Prior appearances alone establish neither availability nor interest.
+5. **Keep outreach in draft.** Present the pitch locally for review. Sending or posting requires explicit authorization.
+
 
 ---
 
@@ -154,14 +162,14 @@ These are hard requirements, not style preferences:
 
 ## Worked example
 
-[`examples/simon-willison-circuit.md`](examples/simon-willison-circuit.md) is a real
+[`examples/simon-willison-circuit.md`](examples/simon-willison-circuit.md) is a historical
 run of this skill against a fully public figure (Simon Willison — creator of
 Datasette, co-creator of Django). It shows the full output shape: a 20-plus-entry
 appearance timeline with verified URLs and dates, the repeated stump speech to
 avoid, unclaimed angles derived from his current work, a receptiveness read, and a
 specific pitch angle for a hypothetical AI-engineering podcast. It also exercises
 the Step 2a degradation path — Podcast Index was not configured in that run, so the
-sweep fell back to web search and the report says so.
+sweep fell back to web search and the report says so. Apply the current coverage rules above to new reports. The older example overstates novelty and willingness.
 
 ## Cross-references
 
