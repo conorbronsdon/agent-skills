@@ -18,6 +18,9 @@ EVIDENCE RULES (non-negotiable):
    prefer the primary announcement over aggregator databases; they lag and conflate rounds.
 4. Label each item "verified" (independent source) or "claimed" (company's own materials).
    Press that only quotes founders or investors counts as "claimed".
+   For each claim include source owner, access date, metric definition, time
+   window and origin. Group reprints with the originating announcement.
+   Identify the passage that supports any independent confirmation.
 5. Never state a number (TAM, ARR, headcount, valuation) that does not appear in a fetched source.
 6. Never put any text I gave you from private materials into a search query or any other
    external tool. The company's name and website are fine; their numbers, customers, and
@@ -70,7 +73,7 @@ Product reality check (shipped vs roadmap):
 Traction signals (label every item "verified" or "claimed"):
 - Named customers (logos on site = claimed; customer's own post/talk = verified)
 - GitHub stars / package downloads, with the standing caveat that both are gameable
-- Hiring velocity: open roles count and seniority mix, recent joins visible on LinkedIn
+- Advertised roles (company claim) and separately documented hires with dates
 - Press: note whether coverage has named sources or is rewritten PR
 - Community: Discord/Slack size if public, forum activity
 
