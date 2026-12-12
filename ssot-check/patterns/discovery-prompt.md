@@ -23,7 +23,7 @@ from one as AUTO-GEN: [paste known generated files, e.g. from CLAUDE.md].
 They are often the freshest value, and pipelines drift too.
 Sibling repos to include, if any: [relative paths, e.g. ../cot-sponsor-page]
 
-Find values that appear in 2 or more files:
+Find facts repeated at least twice, including separate locations in one file:
 - Numbers with a unit noun nearby (episodes, subscribers, downloads, users,
   stars, customers)
 - Dollar amounts and percentages
@@ -44,7 +44,7 @@ drift.
 Report format (cap ~600 words):
 1. CANDIDATE FACTS — one block per fact:
    - suggested kebab-case name
-   - current value(s)
+   - current value(s), units, period, suggested type, and any known rounding
    - every occurrence as file:line with the surrounding phrase (verbatim,
      trimmed to ~80 chars)
    - DRIFT flag if occurrences disagree right now
@@ -53,8 +53,8 @@ Report format (cap ~600 words):
    auto-generated data files, then analytics files, then index READMEs;
    marketing copies are never canonical UNLESS the repo's docs explicitly
    delegate the surface to them). If occurrences disagree on a count that
-   only grows, the lowest value is the suspect — say so even when the
-   canonical-file heuristic points at it.
+   only grows, flag the lower value for review. Verify the counting
+   convention first. Never infer the canonical from size alone.
 3. DISCARDED — one line per discarded cluster, with the reason.
 
 Do not write any files. Do not propose fixes. Report only.

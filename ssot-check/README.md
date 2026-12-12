@@ -2,7 +2,7 @@
 
 ![ssot-check demo](docs/demo.gif)
 
-There is also a tool-backed standalone: [ssot-check](https://github.com/conorbronsdon/ssot-check) — a deterministic stdlib CLI with a JSON Schema, a pre-commit hook, and a GitHub Action. Prefer it when you want checks that are reproducible and CI-enforceable.
+There is also a tool-backed standalone: [context-drift](https://github.com/conorbronsdon/context-drift) — a deterministic stdlib CLI with a JSON Schema, a pre-commit hook, and a GitHub Action. Prefer it when you want checks that are reproducible and CI-enforceable.
 
 This directory is a **separate prose skill**, not a synced copy of that repo. The two share a name and a problem statement and have diverged; neither tracks the other. Use this one when you want a model to do the judgment work — curating a manifest from scratch, deciding which file is canonical, reading a report — without installing anything.
 
