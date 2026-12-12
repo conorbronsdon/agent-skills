@@ -1,6 +1,6 @@
 ---
 name: angel-diligence
-description: Pre-investment research and deal-memo generation for angel investors. Use when asked to "diligence [company]", "research this startup for an investment", "build a deal memo", or to prep for a founder call. Runs parallel web research with strict citation rules and produces a nine-section memo that separates verified facts from claims. Never outputs an invest/pass recommendation.
+description: Research a startup before an angel investment or founder call. Build a cited deal memo, distinguish company claims from independent evidence, and compare prior findings without issuing an invest/pass recommendation.
 argument-hint: "[company-name]"
 ---
 
@@ -61,7 +61,7 @@ If subagents are unavailable, run the three angles sequentially in the main thre
 
 Before writing the memo, audit the subagent reports. Subagent output is unverified input.
 
-- Spot-check the 3-5 highest-stakes claims by fetching the cited URL yourself. Highest-stakes means: any claim that would change the verdict scaffold if it turned out false. In practice that is prior exits, named customers, funding amounts and valuation, headline revenue or usage numbers, and anything a subagent upgraded from "claimed" to "verified." If the page does not support the claim, demote it to "could not verify."
+- Refetch the source of every claim used in the verdict scaffold. Start with the 3-5 highest-stakes claims. If time runs out, move unchecked items to open questions. Highest-stakes means: any claim that would change the verdict scaffold if it turned out false. In practice that is prior exits, named customers, funding amounts and valuation, headline revenue or usage numbers, and anything a subagent upgraded from "claimed" to "verified." If the page does not support the claim, demote it to "could not verify."
 - Strip public research claims that arrived without a URL.
 - Check dates: flag any load-bearing fact older than 6 months as possibly stale.
 - Cross-check contradictions between subagents (e.g., team page headcount vs LinkedIn count) and report the discrepancy rather than picking one.
@@ -72,15 +72,17 @@ Use one row per material claim with ID, as-of date, exact unit and definition, s
 
 When given a previous memo, compare by claim ID and mark new, unchanged, superseded, contradicted or still unknown. Explain which changes affect the open questions. Keep the original memo intact. Include the ledger under Sources, with no private material in any external tool.
 
+For public claims only, optionally use the [example ledger](examples/public-ledger.json) and [offline checker](scripts/ledger.py). From this skill directory run `python3 scripts/ledger.py CURRENT.json --as-of YYYY-MM-DD`, adding `--previous PRIOR.json` for a follow-up. See the [field guide](README.md#public-evidence-check). Keep private inputs out of both files. Review changed definitions before comparing values. A missing ID may be an omission. Check the underlying pages before accepting any label.
+
 ### Step 5: Write the memo
 
 Write to a local file (suggest `diligence/{company-slug}-{YYYY-MM-DD}.md`). Use exactly these nine sections:
 
 1. **Snapshot**: what they do in one plain sentence a non-specialist understands. Stage, round, ask (mark each as provided-by-user, verified, or could not verify). Deal structure from intake: direct, SPV, or secondary, with the one-line consequence (SPV: fees, carry, and usually no information rights; secondary: the quoted round valuation is not the user's price). If the conflict-of-interest gate fired, the header states: built from public sources only.
 2. **Team**: each founder: background, prior exits, public footprint, all cited. Red flags called out plainly: serial pivots, disputed departures, inflated titles, no public technical footprint for a "technical founder." If clean, say "no red flags found in public sources" rather than inventing praise.
-3. **Market**: who actually pays (the buyer, not the user, when they differ). Bottom-up sizing with arithmetic shown and each input cited; label the result an order-of-magnitude estimate, not a market fact, since cited inputs can still be stale or wrong. Timing thesis: why this is buildable/sellable now and was not two years ago. No top-down TAM quotes unless cited, and even then label them vendor-reported.
-4. **Product & moat**: what is real today vs roadmap, with evidence (repo commits, changelog dates, docs depth, whether a demo is publicly available or gated). Defensibility honestly assessed. Most AI startups have no moat beyond execution speed; when that is true here, say so in those words. List candidate moats (data flywheel, workflow lock-in, distribution, regulatory) and the evidence for or against each.
-5. **Traction**: only verifiable signals, each labeled **verified** or **claimed** per the evidence rules. Stars and download counts carry a standing caveat: gameable and weakly correlated with revenue. Hiring velocity (open roles, recent joins) and press with named customers count; deck metrics repeat as "claimed" only.
+3. **Market**: who actually pays (the buyer, not the user, when they differ). Bottom-up sizing with arithmetic shown and each input cited. If a buyer count, conversion rate or price is missing, show the formula, list the missing inputs and withhold the estimate. Otherwise, label the result an order-of-magnitude estimate, not a market fact, since cited inputs can still be stale or wrong. Timing thesis: why this is buildable/sellable now and was not two years ago. No top-down TAM quotes unless cited, and even then label them vendor-reported.
+4. **Product & moat**: what is real today vs roadmap, with evidence (repo commits, changelog dates, docs depth, whether a demo is publicly available or gated). Defensibility honestly assessed. If evidence is thin, specify which advantage you could not establish. List candidate moats (data flywheel, workflow lock-in, distribution, regulatory) and the evidence for or against each.
+5. **Traction**: only verifiable signals, each labeled **verified** or **claimed** per the evidence rules. Stars and download counts carry a standing caveat: gameable and weakly correlated with revenue. Job listings describe advertised roles. Hiring velocity requires dated hires over comparable periods. Press repeating a customer list shares its origin with the announcement. Label any permitted private metrics as user-provided inputs and keep them separate.
 6. **Competition**: direct competitors, adjacent players who could pivot in, and the incumbent question: why doesn't [obvious platform] add this as a feature, and what happens to the company if it does.
 7. **Risks**: top 5, ranked. Each risk gets one line of "what evidence would change my mind" so the founder call and follow-up research have a target.
 8. **Open questions for the founder call**: the 6-8 highest-information questions this research could not answer. Prefer questions whose answers are checkable later. Skip anything already answered by public sources.
