@@ -20,7 +20,10 @@ Results / leaderboard dir: [from Step 1]
 Methodology / governance docs: [from Step 1]
 
 Rate this dimension PRESENT (implemented AND enforced in code or a test),
-PARTIAL (documented or half-built, not enforced), or ABSENT (no evidence).
+PARTIAL (documented or half-built, not enforced), or ABSENT (searched without evidence).
+Use UNVERIFIED if required files cannot be inspected. Record the missing
+files and the next check. Score this revision. Pending PRs may be listed
+as follow-up but cannot change its score.
 Evidence is mandatory: a file:line for each claim, or an explicit list of
 what you searched and found nothing. A rating with no evidence is rejected.
 
@@ -30,7 +33,7 @@ vocabulary. A pattern miss is weak evidence of ABSENT. Search by concept
 before rating any sub-check ABSENT.
 
 Report (cap ~400 words):
-1. Rating: PRESENT | PARTIAL | ABSENT.
+1. Rating: PRESENT | PARTIAL | ABSENT | UNVERIFIED.
 2. Evidence: file:line for each sub-check below.
 3. Severity of any gap: INVALIDATING (a reviewer can throw out a published
    number) or HARDENING (weakens credibility, doesn't invalidate).

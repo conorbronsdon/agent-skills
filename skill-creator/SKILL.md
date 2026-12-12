@@ -1,12 +1,13 @@
 ---
 name: skill-creator
-description: Generate a new Claude Code skill from a plain-language description — decides invocation control (disable-model-invocation vs user-invocable), arguments (argument-hint, $ARGUMENTS), and context cost, then scaffolds and tests it.
+description: Create a Claude Code skill or slash command from a recurring task. Choose invocation controls, define inputs and outputs, draft SKILL.md, and test discovery.
+argument-hint: "[task description]"
 ---
-<!-- x-source: agent-skill-builder/SKILL.md @ 29347886b93b -->
+<!-- x-source: agent-skill-builder/SKILL.md @ bebc16c466c7 -->
 
 # skill-creator — Build New Skills Fast
 
-Takes a plain-language description of a task and generates a ready-to-ship skill. The design goal is skills that are cheap in ambient context and current with the skill spec — most skill-creator skills in the wild fail on exactly those two axes: they don't know about `arguments`/`argument-hint`, never suggest `disable-model-invocation`, and write bloated descriptions that tax every session.
+Use `$ARGUMENTS` as the task description, or infer the task from the conversation. If the request lacks an example, ask what a successful invocation should produce. Keep the description short because it can load in every session.
 
 ## When to Use
 
@@ -17,7 +18,7 @@ Takes a plain-language description of a task and generates a ready-to-ship skill
 ## Before You Start
 
 Read:
-- [reference.md](reference.md) — snapshot of the current frontmatter spec, argument substitutions, and invocation/context-loading behavior. **Check its snapshot date first: if older than 3 months, warn the user and continue with the pinned snapshot — don't re-fetch or modify the reference mid-generation.** Spec updates are maintenance, not a side effect of building a skill: the canonical copy at [agent-skill-builder](https://github.com/conorbronsdon/agent-skill-builder) has weekly spec-drift CI that opens an issue on upstream changes; sync from there, or update on an explicit ask.
+- [reference.md](reference.md) — snapshot of the current frontmatter spec, argument substitutions, and invocation/context-loading behavior. **Check its snapshot date first: if older than 90 days, warn the user and continue with the pinned snapshot — don't re-fetch or modify the reference mid-generation.** Spec updates are maintenance, not a side effect of building a skill: the canonical copy at [agent-skill-builder](https://github.com/conorbronsdon/agent-skill-builder) has weekly spec-drift CI that opens an issue on upstream changes; sync from there, or update on an explicit ask.
 - The host repo's `CLAUDE.md` and existing skills — avoid duplicating a skill that already exists, and match local conventions.
 
 ## Instructions
@@ -46,17 +47,21 @@ Ask (or infer from context):
 
 ### 3. Draft the SKILL.md
 
-Frontmatter template — include only the fields this skill needs (all are optional; see [reference.md](reference.md) for the full table):
+Start with a working example. Replace the name and description for the requested task. Omit the hint when the skill takes no arguments. Keep the frontmatter delimiters on their own lines. Quote descriptions containing a colon followed by a space.
 
-```yaml
+```markdown
 ---
-name: [skill-name]
-description: [1-2 sentences, triggers first]
-argument-hint: "[expected args, e.g. [issue-number] [format]]"   # only if it takes arguments
-disable-model-invocation: true    # only for user-triggered workflows
-allowed-tools: [tightly-scoped grants]   # only if prompts would be annoying
+name: meeting-recap
+description: Summarize supplied meeting notes into decisions, owners and open questions. Use when asked for a meeting recap or action list.
+argument-hint: "[notes path]"
 ---
+
+Read the notes specified by $ARGUMENTS. If none are supplied, ask for them.
+Return decisions, owners, deadlines and open questions. Mark missing owners
+or dates as unknown. Cite the line supporting each decision.
 ```
+
+For user-controlled actions, add `disable-model-invocation: true` in the frontmatter. Grant only tools the task actually requires.
 
 Body structure: short purpose line, "When to Use" bullets, numbered step-by-step instructions, explicit output format.
 
@@ -68,7 +73,9 @@ Body structure: short purpose line, "When to Use" bullets, numbered step-by-step
 - [ ] No hardcoded IDs, paths, or credentials — use config files, env vars, or `${CLAUDE_SKILL_DIR}` for bundled scripts
 - [ ] Confirmation gate on anything that changes external state (git push, API calls, file deletes)
 
-### 4. Install it
+### 4. Install when requested
+
+For a draft-only request, present the files inline and skip installation. For an authorized build, write the files to the selected project or personal skills directory.
 
 **Before writing, check the target path is clear** — if `.claude/skills/<skill-name>/SKILL.md` already exists, stop and confirm an overwrite rather than clobbering it silently.
 
@@ -78,6 +85,8 @@ Then follow whatever conventions the host repo has: a changelog entry, a command
 
 ### 5. Test before shipping
 
+Check frontmatter, relative links and referenced scripts from the installed location. With a trusted agent-skill-builder checkout, run `python3 /path/to/agent-skill-builder/scripts/validate_skill.py --strict --profile claude-code /path/to/skill`. Report missing tooling separately. Static validation cannot establish whether a model will select the skill.
+
 - Confirm it's listed: ask `What skills are available?` (or check `/skills`).
 - Invoke it directly (`/name` with realistic arguments) and check the output matches the spec.
 - If model-invocable: in a *fresh* session, phrase a matching request naturally and confirm it triggers — then phrase a near-miss and confirm it stays quiet. Leftover authoring context masks trigger gaps, so fresh session matters.
@@ -85,7 +94,7 @@ Then follow whatever conventions the host repo has: a changelog entry, a command
 
 ### 6. Present for review
 
-Show the SKILL.md and any wiring changes in labeled fenced code blocks. Ask: "Want me to save these, or make any changes first?"
+Report the files written or show the proposed draft inline. Separate completed checks from untested runtime behavior. Include one positive invocation and one near-miss the user can reproduce.
 
 ## Tips for Good Skills
 

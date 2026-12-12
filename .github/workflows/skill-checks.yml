@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/context-drift
-          ref: 6c4b82d10361c0d535848417b80b7bb0c7418921
+          ref: dc242f7135a91937c17dce5131ee6bf0d48acebe
           path: context-drift
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,12 +33,12 @@ jobs:
       - name: Test installer, manifest coverage, tools and saved examples
         working-directory: agent-skills
         run: |
-          python3 -m unittest discover -s tests -v
+          VALIDATOR_DIR=../validator python3 -m unittest discover -s tests -v
           python3 -m unittest discover -s field-skills/tests -v
       - name: Check discovery and load limits
         working-directory: agent-skills
         run: |
-          python3 ../validator/scripts/validate_skill.py --profile claude-code $(dirname */SKILL.md) field-skills/skills/*
+          python3 ../validator/scripts/validate_skill.py --profile claude-code --strict $(dirname */SKILL.md) field-skills/skills/*
           python3 ../validator/scripts/validate_skill.py --profile agentskills --strict field-skills/skills/*
           python3 ../context-drift/ssot_check.py budget --root .
 
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/context-drift
-          ref: 6c4b82d10361c0d535848417b80b7bb0c7418921
+          ref: dc242f7135a91937c17dce5131ee6bf0d48acebe
           path: context-drift
           persist-credentials: false
       # Compare current upstream documents as data. Only the pinned CLI runs here.

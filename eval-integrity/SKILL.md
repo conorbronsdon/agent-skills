@@ -1,9 +1,9 @@
 ---
 name: eval-integrity
-description: Audit an LLM evaluation or benchmark repo for integrity and credibility practices. Use when asked to "audit my benchmark," "is my eval trustworthy," "check my leaderboard for contamination," "review this benchmark's methodology," or "what would a reviewer attack in my eval." Greps the target repo for evidence across seven dimensions (pre-registration, contamination, holdout hygiene, judge validity, statistical honesty, reproducibility, leaderboard exclusions) and emits a scored report with file:line evidence, severity, and concrete fixes.
+description: Audit an LLM evaluation or benchmark for contamination, holdout hygiene, judge bias, reproducibility and leaderboard integrity. Give a seven-dimension Markdown report with evidence, severity and concrete fixes.
 argument-hint: "[path-to-benchmark-repo]"
 ---
-<!-- x-source: eval-integrity/SKILL.md @ 177f688b3325 -->
+<!-- x-source: eval-integrity/SKILL.md @ e4f73032c976 -->
 
 # eval-integrity — Benchmark Credibility Audit
 
@@ -52,9 +52,9 @@ If none of these hit, the repo is probably not a benchmark. Stop and say so.
 
 Record for the subagents:
 - Absolute repo path.
-- Branch + HEAD commit SHA (`git rev-parse HEAD`).
+- Branch and full HEAD commit SHA. Label dirty inputs as uncommitted. Recheck the inputs and revision before reporting. If they changed, repeat the affected checks.
 - The scoring entry point(s), the results directory, and any methodology/governance docs.
-- The target's open PRs (`gh pr list`). This is a standing step, not optional. Verify any relevant PR against its actual diff. A finding that an in-flight PR already fixes is reported as known/in-flight, not as a gap, and is excluded from the gap counts.
+- Check open PRs when available. Verify relevant diffs. Record a coverage limitation if PR access is missing. Score the revision under review regardless of pending changes.
 
 ## Step 2: Spawn one subagent per dimension, in parallel
 
@@ -88,7 +88,8 @@ Every dimension returns one rating, with evidence:
 
 - **PRESENT** — the practice is implemented AND enforced (code or test, not just prose). Cite the file:line.
 - **PARTIAL** — documented or half-built. The intent exists; the enforcement does not (e.g. governance.md promises a holdout gap, but no code computes it; a comment says "authors excluded" but no guard blocks it).
-- **ABSENT** — no evidence in code, tests, or docs.
+- **ABSENT** — no evidence after reviewing the relevant code, tests and docs.
+- **UNVERIFIED** — necessary evidence was inaccessible. Explain what was missing and how to finish the check. Keep this distinct from an unsuccessful search.
 
 Evidence is mandatory. A rating with no `file:line` (or an explicit "searched X, Y, Z — found nothing") is not a finding, it's a guess. Reject it.
 
@@ -110,8 +111,8 @@ Collect the seven subagent reports into one scored audit. Lead with the verdict 
 ```
 EVAL-INTEGRITY AUDIT — <repo> @ <short-sha> — <date>
 
-VERDICT: <PUBLISH-READY | N INVALIDATING GAP(S) | NOT A BENCHMARK>
-Score: <count PRESENT>/7 present, <count PARTIAL> partial, <count ABSENT> absent
+VERDICT: <PUBLISH-READY | GRADABLE WITH CAVEATS | N INVALIDATING GAP(S) | INCOMPLETE | NOT A BENCHMARK>
+Score: <count PRESENT>/7 present, <count PARTIAL> partial, <count ABSENT> absent, <count UNVERIFIED> unverified
 
 INVALIDATING GAPS (fix before publishing)
 - [<dimension>] <one line>. Evidence: <file:line or "absent: searched X,Y,Z">. Fix: <concrete change>.
@@ -120,7 +121,7 @@ HARDENING GAPS (raise credibility)
 - [<dimension>] <one line>. Evidence: <…>. Fix: <…>.
 
 PER-DIMENSION
-1. Pre-registration    — PRESENT | PARTIAL | ABSENT  — <evidence> — <fix if not PRESENT>
+1. Pre-registration    — PRESENT | PARTIAL | ABSENT | UNVERIFIED  — <evidence> — <fix if not PRESENT>
 2. Contamination       — …
 3. Holdout hygiene     — …
 4. Judge validity      — …
@@ -136,7 +137,8 @@ Rules for the report:
 - **Lead with what invalidates.** Hardening gaps go below. Strengths last.
 - **Every gap carries a concrete fix**, not "consider improving X." Name the file to add, the guard to write, the test to add. If cot-bench solves it a particular way, that pattern is a fair suggested fix.
 - **No fix is "add more scenarios"** unless low scenario count is the specific finding (e.g. CIs so wide the ranking is noise).
-- **In-flight fixes are not gaps.** If an open PR on the target already fixes a finding (verified against its diff, not its title), list it under a `KNOWN / IN-FLIGHT` line after the hardening gaps, name the PR, and leave it out of the gap counts.
+- **Count each gap once on the audited revision.** Cross-reference proposed fixes under `KNOWN / IN-FLIGHT` with the PR number and affected finding. Keep the gap in the counts until the fix is present and verified on the reviewed revision.
+- **Reconcile the verdict.** Report confirmed invalidating gaps first. If required evidence is missing, mark coverage incomplete and withhold readiness. With complete coverage and only hardening gaps, use GRADABLE WITH CAVEATS. Reserve PUBLISH-READY for a complete audit with no gaps.
 - **Plain and direct.** Short sentences. No hype. State the gap, the evidence, the fix.
 
 ## Step 6: Offer the fixes (do not auto-apply)

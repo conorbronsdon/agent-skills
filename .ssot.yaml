@@ -57,7 +57,7 @@ vendored:
       sha256: b66a395001395c7cbeb5ffc07cf85c9b4da58068461aa9233cd65e61874fe94b
   - name: skill-creator
     file: skill-creator/SKILL.md
-    sha256: a69dfd346d45cc925efff64898bab33c51a340b5f9cffeddc0a569456e7fbc84
+    sha256: 8d870d5296caff72ba29389da7f3a3af83c42e3a5d4a8db1cf310dd730925cd3
     note: "Compact Claude-only creation workflow without migration or review modes."
     upstream:
       repo: agent-skill-builder
@@ -65,12 +65,12 @@ vendored:
       sha256: c087af1bdacf216ec94824b6c62804a8584638653a32a5c27d03790e305f34a2
   - name: eval-integrity
     file: eval-integrity/SKILL.md
-    sha256: f196bc6aa6060e75c5b959d76b2e48b2802b70a400bb4a10f24db5c7538ed8e2
-    note: "Seven-dimension Markdown audit without the standalone JSON schema."
+    sha256: a15d111ca1efad0f60505b683d4d424881e2728a79eda7912b851dc66183974e
+    note: "Markdown-only audit retains open gaps and marks inaccessible evidence UNVERIFIED."
     upstream:
       repo: eval-integrity
       file: SKILL.md
-      sha256: e8d2cbf942204353bc3aaa209f3ca8a33107884a6be04399b2914d04e42f4a2c
+      sha256: a9edd4be93df5006d064896c9116507e46f8130cc2588fd19aca7a0e540035c8
   - name: frontmatter-reference
     file: skill-creator/reference.md
     sha256: 2f78ca56f29db21b897651d6bcde4f2c2c893e944b38216b1f8a02b3c4b9835c
