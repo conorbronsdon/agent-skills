@@ -34,6 +34,8 @@ python3 skills/skill-eval/scripts/score.py examples/cases.json examples/observat
 python3 -m unittest discover tests
 ```
 
+Use `--prompts-only` with the cases file alone to prepare prompts and opaque IDs. For a routing test, capture the actual skill name in each positive observation. Compare results using `--baseline earlier-observations.json` alongside the cases and current observations. The report lists regressions, improvements and cases still failing.
+
 The examples use synthetic observations to illustrate the scoring format. To evaluate an agent, run prompts in clean sessions and replace the observations with actual replies and routing traces. Do not give the agent the expected terms. A matching substring can occur inside a denial. Review the human criterion for every case.
 
 The audit reads regular files under the supplied skill roots and skips symlinks when hashing. It identifies possible conflicts. Verify active runtime scope and inspect upstream changes before replacing a copy. Context and repository checks can use an existing trusted context-drift installation. No external service is required to install or run these tools.

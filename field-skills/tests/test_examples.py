@@ -15,7 +15,7 @@ class Examples(unittest.TestCase):
         observations = ROOT / "examples/observations.json"
         rows = json.loads(cases.read_text(encoding="utf-8"))
         skills = {p.parent.name for p in ROOT.glob("skills/*/SKILL.md")}
-        self.assertEqual({row["id"] for row in rows if row["active"]}, skills)
+        self.assertEqual({row["skill"] for row in rows if row["active"]}, skills)
         self.assertTrue(any(not row["active"] for row in rows))
         self.assertTrue(all(row["criterion"].strip() for row in rows))
         output = subprocess.check_output([
