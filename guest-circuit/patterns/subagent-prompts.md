@@ -28,14 +28,14 @@ Use the Podcast Index MCP tools:
    with episodes_by_feed_id) or in the feed author field; exclude. Mention-only
    (the episode's guest is someone else): exclude.
 4. For each confirmed show, call podcast_by_feed_id with the feedId to get
-   episode count and categories as a rough audience signal.
+   episode count and categories for context. Leave audience size unknown.
 
 datePublished values are Unix timestamps. Convert to YYYY-MM-DD.
 
 Return (cap ~400 words + table):
-1. Table: date | show | episode title | link | audience signal.
+1. Table: original publication date | show | episode title and ID if available | link | fetched on | audience signal.
 2. Ambiguous hits you excluded and why (one line each).
-3. One line: total confirmed appearances and date range.
+3. One line: confirmed records and date range. Flag likely clips, reposts and alternate links for grouping before totals.
 
 Rules: only include entries returned by the index. Do not add podcasts from
 memory. If the tools are unavailable or return nothing, say exactly that.
@@ -58,8 +58,8 @@ Run ALL of these web searches:
 
 For each candidate appearance, FETCH the episode page or video page to
 confirm: it is this person (anchor fact), they are a guest, and the publish
-date. Capture an audience signal if visible on the page (YouTube view count,
-known network) without extra research.
+date. Include episode views with platform and observation date if visible.
+Do not infer audience size from show metadata.
 
 YouTube notes: a youtu.be short link redirects (HTTP 303) to a
 youtube.com/watch URL — follow the redirect, don't drop the hit. The watch
@@ -68,10 +68,10 @@ appearance from the show's own site instead. A YouTube link you can't confirm
 elsewhere goes in could-not-verify.
 
 Return (cap ~400 words + table):
-1. Table: date | show | episode title | link | audience signal.
+1. Table: original publication date | show | episode title and ID if available | link | fetched on | audience signal.
 2. "Could not verify" list: leads where a snippet suggested an appearance but
    the fetched page did not confirm it (or could not be fetched).
-3. One line: total confirmed appearances and date range.
+3. One line: confirmed records and date range. Flag likely clips, reposts and alternate links for grouping before totals.
 
 Rules: an appearance only counts if you fetched a page confirming it. Search
 snippets alone go in the could-not-verify list. Do not invent podcasts from
@@ -102,7 +102,7 @@ Check, fetching each page you cite:
    threads about their work.
 
 Return (cap ~400 words + table):
-1. Table of self-announced podcast appearances: date | show | episode | link.
+1. Table of self-announced podcast appearances: original publication date | show | episode | link | fetched on. Keep announcements separate until the episode is published. Flag alternate links.
 2. Recent-work list: what they are currently building/writing about, with
    dates and links. This feeds the unclaimed-angles section, so be specific
    about topics.
