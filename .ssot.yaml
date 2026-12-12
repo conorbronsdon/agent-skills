@@ -9,20 +9,20 @@ repos:
 vendored:
   - name: recover
     file: recover/SKILL.md
-    sha256: 1f4dfb4bde4decf34df0030816536e61fe08c2ce35e7b632bbac206b58f1c8bd
+    sha256: 72bf75e9c9435882613ff09991a2e953953ce736213624f6d55da59add755774
     note: "Collection uses fixed paths instead of workspace.yaml."
     upstream:
       repo: agent-workspace
       file: skills/recover/SKILL.md
-      sha256: 95de168aee91598035fb07280dca44043b9c20a6bb7b2f7997bf8b832ae30237
+      sha256: 924b5f170ee8f1bcc70aebca5664115905f2115a292a85a6f55d543a4fd45739
   - name: reconcile
     file: reconcile/SKILL.md
-    sha256: 7753cc7ffdebb488dfeec2a95318b809db154cdd29e7d7925775907975dd0293
+    sha256: 99f47afbdaa79c3e583ee9f770efc8a5a859cf795deda3ab5b07ebcd9eb14121
     note: "Collection uses fixed paths instead of workspace.yaml."
     upstream:
       repo: agent-workspace
       file: skills/reconcile/SKILL.md
-      sha256: 6c183b0434b215f096630fdbbea405e323a7ade78df1f47cf05a8f697a8ceb01
+      sha256: a53ed8aa88ca2971be8ad16ffe9e27d5e4015483a597c0b61d8426f5f9a6aedc
   - name: session-start
     file: session-management/SKILL.md
     sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
@@ -78,3 +78,10 @@ vendored:
     upstream:
       repo: agent-skill-builder
       file: references/claude-code-frontmatter.md
+  - name: reconcile-overlap
+    file: reconcile/scripts/overlap.py
+    sha256: d3a078b78039d22eb8f53105da0e9c9113c7645d232b479f2b711ff44b808823
+    note: "Compare committed tips with the exact upstream helper."
+    upstream:
+      repo: agent-workspace
+      file: skills/reconcile/scripts/overlap.py

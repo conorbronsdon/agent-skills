@@ -6,12 +6,12 @@ The [skill checks workflow](../.github/workflows/skill-checks.yml) runs on pull 
 
 | Collection | Owner | What to keep aligned |
 | --- | --- | --- |
-| recover, reconcile | agent-workspace | Worktree and reconciliation behavior, with fixed paths here |
+| recover, reconcile | agent-workspace | Worktree and reconciliation behavior with fixed paths here, plus the exact overlap helper |
 | session-management | agent-workspace | The four separate start, end, today and update workflows, combined here |
 | skill-creator | agent-skill-builder | Creation guidance only, with the frontmatter reference copied verbatim |
 | eval-integrity | eval-integrity | Audit dimensions and evidence rules in the compact Markdown report |
 
-The [manifest](../.ssot.yaml) pins both sides of each adapted pair. These pins identify a reviewed difference. They do not prove semantic equivalence. The reference uses exact comparison and a local pin. Source comments point to the reviewed upstream revision.
+The [manifest](../.ssot.yaml) pins both sides of each adapted pair. These pins identify a reviewed difference. They do not prove semantic equivalence. The reference and comparison helper each use exact comparison and a local pin. Source comments point to the reviewed upstream revision.
 
 ## Reproduce locally
 
@@ -32,5 +32,5 @@ Local comparisons read working trees. Confirm the intended branches and local ch
 1. For an unavailable file or checkout, restore access or verify a move before changing any pin.
 2. For an upstream change, compare the old source comment with the new upstream commit. For example, use `git -C ../agent-workspace diff OLD_SHA HEAD -- skills/start/SKILL.md`. Review local changes separately. The vendor diff shows the current pair including intentional differences.
 3. Port relevant changes, keep deliberate differences documented, and update the source comment with the reviewed upstream revision. For the exact reference, copy the upstream text including its snapshot date.
-4. Run `python3 ../context-drift/ssot_check.py vendor -f .ssot.yaml --print-sha`. Update only reviewed hashes. A bundled session edit changes the local hash in all four rows. Keep the reference free of an upstream hash so equality stays mandatory.
+4. Run `python3 ../context-drift/ssot_check.py vendor -f .ssot.yaml --print-sha`. Update only reviewed hashes. A bundled session edit changes the local hash in all four rows. Keep the reference and helper free of an upstream hash so equality stays mandatory.
 5. Rerun checks and submit the source, rationale and pin changes together. Never refresh hashes automatically after a failed comparison.

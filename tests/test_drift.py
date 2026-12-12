@@ -31,11 +31,14 @@ class DriftTests(unittest.TestCase):
         self.assertIn(("skill-creator/reference.md", "agent-skill-builder",
                        "references/claude-code-frontmatter.md"), pairs)
 
+        self.assertIn(("reconcile/scripts/overlap.py", "agent-workspace",
+                       "skills/reconcile/scripts/overlap.py"), pairs)
+
     def test_local_pins_and_reasons(self):
         for entry in self.entries:
             with self.subTest(name=entry["name"]):
                 self.assertTrue(entry.get("note"))
                 body = (ROOT / entry["file"]).read_text(encoding="utf-8")
                 self.assertEqual(sc._sha(body), entry["sha256"])
-                if entry["file"].endswith("reference.md"):
+                if entry["file"].endswith(("reference.md", ".py")):
                     self.assertNotIn("sha256", entry["upstream"])
