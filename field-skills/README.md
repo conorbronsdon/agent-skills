@@ -53,6 +53,8 @@ python3 -m unittest discover tests
 
 Use `--prompts-only` with the cases file alone to prepare prompts and opaque IDs. For a routing test, capture the actual skill name in each positive observation. Compare results using `--baseline earlier-observations.json` alongside the cases and current observations. The report lists regressions, improvements and cases still failing.
 
+For repeatability, use `--repeat another-run.json` for each additional trial of the same revision. To include human judgments, export `--review-sheet` with the same inputs, have a reviewer fill in decisions and reasons, then rerun with `--reviews review.json`. See [grading and review](skills/skill-eval/SKILL.md#human-review). The sheet contains exact replies. Store it privately.
+
 The examples use synthetic observations to illustrate the scoring format. To evaluate an agent, run prompts in clean sessions and replace the observations with actual replies and routing traces. Do not give the agent the expected terms. A matching substring can occur inside a denial. Review the human criterion for every case.
 
 To verify a full installation, save a clean inventory outside both skill trees and compare by name. Exit 1 flags inventory findings or changes. Invalid baselines return 2. Reports contain local paths, so keep them private.
