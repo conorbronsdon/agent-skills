@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Risk-tiered, multi-agent review for code PRs in any repo, bound to the exact commit. Use when asked to "deep review this PR," "multi-agent review," "review #N with subagents," "thorough review of this branch," or "is this PR ready to merge." Sizes the review to what changed, runs an independent reviewer from a different model family plus parallel subagent lenses (adversarial, operational, reference-comparison), verifies findings against the files, and records a receipt per review.
+description: Review a pull request or branch for merge readiness. Match review depth to risk, verify findings on the current commit, and record independent review coverage. Start with a read-only report.
 argument-hint: "[pr-number-or-branch]"
 ---
 
@@ -85,13 +85,11 @@ claude -p --model <model> --tools "" --setting-sources "" --no-session-persisten
 
 Spawn all chosen subagents in **a single tool-call batch** so they run in parallel. Prompt templates live in `patterns/subagent-prompts.md`.
 
-**Copilot**, when available and authorized, covers line-level issues:
-
-```bash
-gh pr edit N --add-reviewer copilot-pull-request-reviewer
-```
-
-Start everything at once. Do not wait for one verdict before sending the next request.
+**Copilot** can add line-level feedback. A reviewer request changes the PR
+and notifies another service. Only request it with explicit permission for
+that PR. Check for an existing request or completed review at this SHA before
+requesting another. If unavailable or unauthorized, note the missing coverage
+and continue with the permitted review steps.
 
 ---
 
