@@ -4,7 +4,7 @@ description: Structured session lifecycle for Claude Code — start, checkpoint,
 disable-model-invocation: true
 argument-hint: "[start | end | update | today]"
 ---
-<!-- x-source: agent-workspace/SKILL.md @ 7b7211e -->
+<!-- x-source: agent-workspace/skills/{start,end,today,update}/SKILL.md @ 5c95d3a5ea18 -->
 
 # Session Management for Claude Code
 
