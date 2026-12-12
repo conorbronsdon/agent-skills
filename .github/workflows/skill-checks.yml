@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/context-drift
-          ref: 6d78a6db19c8bee43986a574fce955cf2a510680
+          ref: 0ab2deca4e123bbaacf7242ff7989d0c82667119
           path: context-drift
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/context-drift
-          ref: 6d78a6db19c8bee43986a574fce955cf2a510680
+          ref: 0ab2deca4e123bbaacf7242ff7989d0c82667119
           path: context-drift
           persist-credentials: false
       # Compare current upstream documents as data. Only the pinned CLI runs here.

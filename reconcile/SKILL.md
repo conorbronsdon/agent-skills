@@ -2,7 +2,7 @@
 name: reconcile
 description: Tripwire check for multi-session drift. Scans state files, recent commits, and file conflicts caused by parallel Claude Code sessions.
 ---
-<!-- x-source: agent-workspace/skills/reconcile/SKILL.md @ 5c95d3a5ea18 -->
+<!-- x-source: agent-workspace/skills/reconcile/SKILL.md @ ee0cab6ddd11 -->
 
 # /reconcile — Multi-Session Drift Check
 
@@ -21,11 +21,23 @@ When running multiple Claude Code sessions in parallel (especially with worktree
 
 ### 0. Detect the default branch
 
+Outside a git repository there are no branches to compare: skip steps 1–2, say so in the
+report, and still run the file-based checks in steps 3–4 against the state files.
+
 ```bash
-git rev-parse --git-dir >/dev/null 2>&1 || { echo "not a git repository — skipping branch checks only"; exit 0; }
-DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
-DEFAULT=${DEFAULT:-main}   # no remote configured — fall back and say so in the report
+git rev-parse --git-dir >/dev/null 2>&1 || { echo "not a git repository — skipping branch checks (steps 1–2)"; exit 0; }
+DEFAULT=$(git symbolic-ref -q refs/remotes/origin/HEAD) || DEFAULT=
+if [ -n "$DEFAULT" ]; then
+  BASE=$(git rev-parse --verify "$DEFAULT^{commit}") || BASE=
+else
+  BASE=
+fi
 ```
+
+Use the full cached ref and commit. If absent or stale, report the gap. Use a verified
+project default supplied by the user or documented in the project when available.
+Without a verified base, skip base-dependent decisions. Never guess `main`, query the
+network automatically or treat a failed Git command as evidence of a clean workspace.
 
 ### 1. Inventory changes since the last complete review
 
@@ -33,22 +45,29 @@ Read the last approved reconciliation receipt from the project state directory, 
 
 ```bash
 git for-each-ref --format='%(refname) %(objectname)' refs/heads/
-git worktree list --porcelain
+git worktree list --porcelain -z
 ```
 
-For each tip with a known ancestor checkpoint, inspect `git log --name-status "$checkpoint..$tip"`. For new refs, rewritten history or a first run, compare from the merge base with the default ref. Include the default side of each comparison. Note missing refs and gaps. Never use a time window as a completeness guarantee.
+Parse NUL-delimited worktree fields and records, preserving whitespace. For each tip with a known ancestor checkpoint, inspect `git log --name-status "$checkpoint..$tip"`. For new refs, rewritten history or a first run, compare from the merge base with the verified default ref when known. Still inspect local pairs when the default is unknown. Include the default side of each comparison. Note missing refs and gaps. Never use a time window as a completeness guarantee.
 
 For each worktree inspect `git -C "$worktree" status --porcelain --untracked-files=all`, staged and unstaged diffs separately. Include untracked path collisions. Mark inaccessible worktrees unknown. Outside Git continue with state checks only.
 
 ### 2. Check for file-level conflicts
 
-For each pair sharing changed paths, resolve the common ancestor and inspect both sides relative to it. Use full commit IDs for left and right.
+For each pair sharing changed paths, use the full commit IDs recorded in step 1.
+From the repository, point `skill_dir` at this installed skill directory and run the
+bundled [comparison helper](scripts/overlap.py) with Python 3 if available.
 
 ```bash
-base=$(git merge-base "$left" "$right") || exit 1
-git diff --find-renames "$base" "$left" -- "$file"
-git diff --find-renames "$base" "$right" -- "$file"
+python3 "$skill_dir/scripts/overlap.py" "$left" "$right"
 ```
+
+The JSON compares committed tips only. Review `structural` (including renames,
+deletions, mode changes and competing additions) and `unresolved` results manually.
+`overlapping` and `disjoint` describe base-line ranges. Even disjoint hunks can
+contradict each other. Exit 2 means incomplete evidence. Without the helper, use
+`git merge-base --all "$left" "$right"` and compare both tips against the single
+base via `git diff --find-renames`. Zero or multiple bases require manual review.
 
 Include outstanding working changes from step 1. Distinguish identical edits, disjoint changes, overlapping hunks, rename/delete conflicts and contradictory state. If no common base exists, mark the pair unresolved. A shared filename alone is insufficient evidence.
 
