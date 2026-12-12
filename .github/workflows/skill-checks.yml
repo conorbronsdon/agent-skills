@@ -21,13 +21,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/context-drift
-          ref: 0ab2deca4e123bbaacf7242ff7989d0c82667119
+          ref: 8aaaefaf577db4194841f614dab8add3b88e841e
           path: context-drift
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/agent-skill-builder
-          ref: 3b3c99210ca82ee255fd4866edcf5d96203526e1
+          ref: bebc16c466c7a0f4b9f806a78e27a254561e1796
           path: validator
           persist-credentials: false
       - name: Test installer, manifest coverage, tools and saved examples
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/context-drift
-          ref: 0ab2deca4e123bbaacf7242ff7989d0c82667119
+          ref: 8aaaefaf577db4194841f614dab8add3b88e841e
           path: context-drift
           persist-credentials: false
       # Compare current upstream documents as data. Only the pinned CLI runs here.

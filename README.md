@@ -70,13 +70,26 @@ That's the whole installation: the directory name becomes the command, supportin
 Or use the bundled installer, which also handles updates and drift checks against your installed copies:
 
 ```bash
+./install.sh --dry-run install ssot-check ~/my-project
 ./install.sh install ssot-check ~/my-project     # copy in
+./install.sh status ~/my-project                 # check every installed collection skill
 ./install.sh diff    ssot-check ~/my-project     # what changed upstream since you installed?
 CONFIRM_UPDATE=yes ./install.sh update ssot-check ~/my-project     # refresh
 TARGET_SCOPE=user ./install.sh install reconcile # install to the user-level skills dir
 ```
 
 Diff exits 0 for identical copies and 1 for differences. An update that changes files requires `CONFIRM_UPDATE=yes` after reviewing the diff. The previous directory is kept next to the skills root. Its path is printed during the update.
+
+Use `--dry-run` before `install`, `update` or `uninstall` to preview without writing.
+A confirmed `uninstall` moves the directory to a backup outside the skills root,
+including any local additions. Restore it by moving the printed backup back to
+its original path once the destination is vacant.
+
+`status` checks installed copies of this collection, including companion files.
+It ignores unrelated and uninstalled skills. Exit 0 means no differences
+found, 1 indicates changed copies, and 2 indicates a comparison or path
+problem. For a user installation, omit the project argument and use
+`TARGET_SCOPE=user ./install.sh status`.
 
 ### Other agents
 
