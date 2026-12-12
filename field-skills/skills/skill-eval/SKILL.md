@@ -35,3 +35,26 @@ Keep case files and answer keys outside the workspace used by the runtime under 
 The scorer compares case-insensitive substrings and activation. Exit 0 means mechanical checks passed, 1 means failures or missing evidence, 2 means invalid data. Review factual accuracy, attribution and unintended actions separately. A substring pass cannot certify those properties.
 
 Report cases passed, failed and missing, false activations and missed triggers. Compare revisions on the same cases, preserving each failure and a minimal reproduction. Separate fixture tests from live behavior tests.
+
+## Human review
+
+When a case requires judgment, put a nonempty `criterion` on every case. Generate a private sheet once you have the responses. The sheet includes prompts and exact replies. Keep it away from the agent being evaluated. It omits run labels, expected skill names as fields, routing traces and literal grading rules. Answer wording or the criterion itself can still reveal the route.
+
+~~~sh
+python3 scripts/score.py cases.json observations.json --baseline previous.json --review-sheet > review.json
+python3 scripts/score.py cases.json observations.json --baseline previous.json --reviews review.json
+~~~
+
+A reviewer edits only `decision` and `reason`. Use `"pass"` or `"fail"` with a specific reason. Leave the decision null for pending work. Never fabricate a human judgment. Each ID binds the frozen case and exact answer. A changed response needs a fresh review. Identical answers to the same case share a wording decision, while routing is scored separately on every run. These IDs help catch stale records and do not authenticate reviewers.
+
+When a sheet is supplied, a pending or failed review blocks that response. Human approval cannot override a mechanical failure. Without a sheet the report shows `reviews: null` and only mechanical checks apply. Baseline comparisons report incomplete pairs separately and exit according to the current run.
+
+## Repeatability
+
+For repeated trials at the same revision, capture independent sessions and use a different file for each run. Replace `--baseline` with one or more `--repeat` arguments. To grade wording, export and apply a sheet with the same full list of runs.
+
+~~~sh
+python3 scripts/score.py cases.json first.json --repeat second.json --repeat third.json
+~~~
+
+The report preserves each run in argument order. It groups cases by always passed, always failed, mixed and incomplete. Missing responses, unknown routing or pending reviews take precedence over mixed outcomes. Any failed or incomplete trial exits 1. Do not call a result stable from copies of the same session.
