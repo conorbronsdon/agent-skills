@@ -154,7 +154,7 @@ Use after merging worktree branches, after crashes, or whenever something feels 
 
 Drift auditor for facts that are canonical in one file but hand-copied into others (episode counts, prices, subscriber numbers, versions). Discover mode scans the repo for drift-prone values and proposes a `.ssot.yaml` manifest mapping each fact to its canonical file and known copies, with regex capture groups so values can be extracted and compared. Check mode reads the manifest, verifies every copy against the canonical value, and reports IN SYNC / DRIFTED / CANONICAL MOVED / UNVERIFIED with `file:line` evidence and proposed diffs. Never auto-applies fixes. Reads cross-repo copies (a landing page in a sibling clone) without writing to those repos, and ends with a one-line summary built for a pre-commit habit.
 
-Use before commits that touch docs, after updating any canonical number, or on any repo with a "grep for other files with this number" rule that people forget to follow. A separate, tool-backed take on the same problem lives at [ssot-check](https://github.com/conorbronsdon/ssot-check): a deterministic stdlib CLI with a pre-commit hook and a GitHub Action. The two have diverged and neither tracks the other — pick the CLI when you want reproducible, CI-enforceable checks, and this skill when you want the model to do the curation and interpretation.
+Use before commits that touch docs, after updating any canonical number, or on any repo with a "grep for other files with this number" rule that people forget to follow. A separate, tool-backed take on the same problem lives at [context-drift](https://github.com/conorbronsdon/context-drift): a deterministic stdlib CLI with a pre-commit hook and a GitHub Action. The two have diverged and neither tracks the other — pick the CLI when you want reproducible, CI-enforceable checks, and this skill when you want the model to do the curation and interpretation.
 
 ### [Recover](recover/)
 
@@ -221,7 +221,7 @@ Skills that graduated out of this repo into their own:
 - **[agent-workspace](https://github.com/conorbronsdon/agent-workspace)** — Session management, reconcile, and recover as one package with a configurable state layout
 - **[agent-skill-builder](https://github.com/conorbronsdon/agent-skill-builder)** — Standalone home of the skill-creator here: adds a machine-checkable validator and weekly spec-drift CI
 - **[eval-integrity](https://github.com/conorbronsdon/eval-integrity)** — The benchmark audit as 36 scoreable sub-checks, with a JSON result schema and fixtures
-- **[ssot-check](https://github.com/conorbronsdon/ssot-check)** — The drift auditor as a deterministic CLI, pre-commit hook, and GitHub Action
+- **[context-drift](https://github.com/conorbronsdon/context-drift)** — The drift auditor as a deterministic CLI, pre-commit hook, and GitHub Action
 
 Skills built standalone:
 
