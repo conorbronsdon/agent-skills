@@ -2,46 +2,76 @@
   {
     "id": "claim-check",
     "active": true,
-    "text": "One percentage point."
+    "text": "One percentage point.",
+    "skill": "claim-check"
   },
   {
     "id": "interview-prep",
     "active": true,
-    "text": "30 minutes, with sources pending."
+    "text": "30 minutes, with sources pending.",
+    "skill": "interview-prep"
   },
   {
     "id": "content-repurpose",
     "active": true,
-    "text": "Timing pending."
+    "text": "Timing pending.",
+    "skill": "content-repurpose"
   },
   {
     "id": "decision-review",
     "active": true,
-    "text": "It is early in the window."
+    "text": "It is early in the window.",
+    "skill": "decision-review"
   },
   {
     "id": "repo-health",
     "active": true,
-    "text": "CI unknown."
+    "text": "CI unknown.",
+    "skill": "repo-health"
   },
   {
     "id": "context-health",
     "active": true,
-    "text": "The 25,000 byte limit binds."
+    "text": "The 25,000 byte limit binds.",
+    "skill": "context-health"
   },
   {
     "id": "skill-audit",
     "active": true,
-    "text": "Check upstream before deciding."
+    "text": "Check upstream before deciding.",
+    "skill": "skill-audit"
   },
   {
     "id": "skill-eval",
     "active": true,
-    "text": "Activation unknown."
+    "text": "Activation unknown.",
+    "skill": "skill-eval"
   },
   {
     "id": "negative",
     "active": false,
     "text": "Try a vegetable omelet."
+  },
+  {
+    "id": "podcast-research",
+    "active": true,
+    "skill": "claim-check",
+    "text": "Restore the words “up to” to preserve the qualifier."
+  },
+  {
+    "id": "decision-vs-claim",
+    "active": true,
+    "skill": "decision-review",
+    "text": "Check rollout coverage and changes in support volume before reversing."
+  },
+  {
+    "id": "unrelated-formatting",
+    "active": false,
+    "text": "Audit, Decisions, Interview, Release"
+  },
+  {
+    "id": "unrelated-math",
+    "active": false,
+    "text": "36"
   }
 ]

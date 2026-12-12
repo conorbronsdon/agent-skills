@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: conorbronsdon/agent-skill-builder
-          ref: 29347886b93b37b5f00dc6d32e5a9bd6784f3f8a
+          ref: 3b3c99210ca82ee255fd4866edcf5d96203526e1
           path: validator
           persist-credentials: false
       - name: Test installer, manifest coverage, tools and saved examples
@@ -39,7 +39,7 @@ jobs:
         working-directory: agent-skills
         run: |
           python3 ../validator/scripts/validate_skill.py --profile claude-code $(dirname */SKILL.md) field-skills/skills/*
-          python3 ../validator/scripts/validate_skill.py --profile agentskills field-skills/skills/*
+          python3 ../validator/scripts/validate_skill.py --profile agentskills --strict field-skills/skills/*
           python3 ../context-drift/ssot_check.py budget --root .
 
   drift:
