@@ -35,54 +35,54 @@
 skills:
   - slug: skill-creator
     name: Skill Creator
-    version: 1.0.2
+    version: 1.1.0
     categories: [development, agents]
     topics: [agent-skills, scaffolding, claude-code, meta]
 
   - slug: code-review
     name: Code Review
-    version: 1.1.0
+    version: 1.2.0
     categories: [development]
     topics: [code-review, pull-requests, subagents, ci]
 
   - slug: recover
     name: Recover
-    version: 1.0.1
+    version: 1.1.0
     categories: [development, operations]
     topics: [git, worktree, cleanup, claude-code]
 
   - slug: reconcile
     name: Reconcile
-    version: 1.0.1
+    version: 1.1.0
     categories: [development, operations]
     topics: [git, parallel-sessions, drift, claude-code]
 
   - slug: session-management
     name: Session Management
-    version: 1.0.1
+    version: 1.1.0
     categories: [productivity, agents]
     topics: [session-management, context, state, claude-code]
 
   - slug: ssot-check
     name: SSOT Check
-    version: 1.0.1
+    version: 1.1.0
     categories: [knowledge, development]
     topics: [documentation, drift, single-source-of-truth]
 
   - slug: eval-integrity
     name: Eval Integrity
-    version: 1.0.1
+    version: 1.1.0
     categories: [research, development]
     topics: [benchmarks, llm-eval, reproducibility]
 
   - slug: angel-diligence
     name: Angel Diligence
-    version: 1.0.1
+    version: 1.1.0
     categories: [research, finance]
     topics: [investing, due-diligence, startups]
 
   - slug: guest-circuit
     name: Guest Circuit
-    version: 1.0.1
+    version: 1.1.0
     categories: [research, creative]
     topics: [podcasting, guest-research, outreach]
