@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Social preview</title>
+<!-- Panel text is the output of ./install.sh list. Render with social-preview/scripts/card.py. -->
+<style>
+:root{--bg:#101216;--ink:#f5f4ef;--muted:#a9adb8;--panel:#1a1d24;--accent:#ffd84d;--bad:#ff7a66;--good:#6fdc9a;
+  --sans:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);display:grid;grid-template-columns:550px 1fr;gap:50px;padding:64px}
+.copy{display:flex;flex-direction:column}
+h1{font:700 60px/1.05 var(--mono);letter-spacing:-2px}
+.headline{font-size:39px;line-height:1.22;font-weight:600;margin-top:30px}
+.support{font-size:25px;line-height:1.4;color:var(--muted);margin-top:22px}
+.foot{margin-top:auto;font-size:21px;color:var(--muted)}
+.panel{align-self:center;background:var(--panel);border-top:6px solid var(--accent);border-radius:4px;padding:34px 32px;font:23px/1.6 var(--mono);white-space:pre-wrap}
+.m{color:var(--muted)}.a{color:var(--accent)}.b{color:var(--bad)}.g{color:var(--good)}
+</style></head><body>
+<div class="copy">
+  <h1>agent-skills</h1>
+  <p class="headline">Workflows you can install into a coding agent</p>
+  <p class="support">Claude Code, Codex, Cursor, OpenCode</p>
+  <p class="foot">Conor Bronsdon &middot; Chain of Thought</p>
+</div>
+<div class="panel"><span class="m">$</span> ./install.sh list
+angel-diligence
+code-review
+eval-integrity
+guest-circuit
+reconcile
+recover
+session-management
+skill-creator
+social-preview
+ssot-check</div>
+</body></html>

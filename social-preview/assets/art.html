@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Social preview</title>
+<!-- Replace every placeholder in double braces. Keep the art prompt here: {{prompt}} -->
+<style>
+:root{--ink:#fffdf6;--shade:12,14,20;--sans:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{color:var(--ink);font-family:var(--sans)}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--shade),.9) 0%,rgba(var(--shade),.72) 42%,rgba(var(--shade),0) 68%)}
+.copy{position:absolute;left:64px;top:64px;bottom:64px;width:600px;display:flex;flex-direction:column}
+h1{font-size:68px;line-height:1.03;font-weight:750;letter-spacing:-2px}
+.headline{font-size:38px;line-height:1.25;margin-top:28px;font-weight:550}
+.foot{margin-top:auto;font-size:21px}
+</style></head><body>
+<img class="art" src="{{art}}" alt="">
+<div class="shade"></div>
+<div class="copy">
+  <h1>{{name}}</h1>
+  <p class="headline">{{headline}}</p>
+  <p class="foot">{{owner}}</p>
+</div>
+</body></html>

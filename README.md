@@ -39,6 +39,7 @@ These are patterns I built for my own daily work and generalized for anyone to u
 | [Skill Creator](skill-creator/) | `/skill-creator` | Skill generators rot and skip invocation/context decisions — this scaffolds against the live spec |
 | [Guest Circuit](guest-circuit/) | `/guest-circuit` | Pitching a podcast guest blind re-asks what three other shows asked — this maps their circuit and finds the unclaimed angle |
 | [Angel Diligence](angel-diligence/) | `/angel-diligence` | Startup diligence is ad hoc and easy to hallucinate; this produces a cited deal memo with a verdict scaffold, not a recommendation |
+| [Social Preview](social-preview/) | `/social-preview` | Repo cards go stale or look like everyone else's; this builds one from the project's real output, in HTML or with AI artwork, and checks it |
 | [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) ↗ | `/clean-ai-writing` | AI writing has tells — 78 pattern categories across vocabulary, structure, rhythm |
 | [grokkable-output](https://github.com/conorbronsdon/grokkable-output) ↗ | `"what did you find?"` | Agent reports bury the verdict under headers and arrow chains — this puts the answer in sentence one, with detail layered so you can stop reading anywhere |
 | [demo-gif-skill](https://github.com/conorbronsdon/demo-gif-skill) ↗ | `"add a demo gif"` | Demo GIFs rot the moment a tool's output changes — this scripts a reproducible one (vhs/Playwright) into any README |
@@ -194,6 +195,12 @@ Abbreviated example output:
 ```
 
 Use before outreach, not for interview prep of an already-booked guest.
+
+### [Social Preview](social-preview/)
+
+Makes and audits the 1280×640 card shown when a repo link is shared. It reads the project for something only that project could show, such as real command output or a before/after pair, then renders it from HTML in headless Chrome. An AI route paints artwork for projects with nothing concrete to show, with the text still set in HTML so names stay exact. The renderer rejects cut-off text, missing images and files over GitHub's size limit.
+
+Use when a repo has no card, after a rename, or to audit a set of repos for stale cards.
 
 ### [Angel Diligence](angel-diligence/)
 
