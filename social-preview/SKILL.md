@@ -23,7 +23,7 @@ Skip it for README demos (record one instead), app icons, and video thumbnails.
 
 ## Step 1: Read the project
 
-Read the README, manifests and docs, then look at the images already in the repo, including the current card. Write down:
+Read the README, manifests and docs, then look at the images already in the repo, including the current card. The live card can differ from the committed file, so fetch it too (see [references/publish.md](references/publish.md)). Write down:
 
 1. The exact current name
 2. What it does for whom, in the reader's words
@@ -32,7 +32,7 @@ Read the README, manifests and docs, then look at the images already in the repo
 
 Run the tool to get its output when that is safe and quick. Otherwise quote output from the README, tests or fixtures. Never invent output. Trim it if needed, but keep the remaining lines as they were.
 
-For `audit`, stop here and report each card as **current**, **stale** (wrong name or claim), **generic** (fails Step 5's swap test) or **missing**, with the evidence. Change nothing.
+For `audit`, stop here and report each card as **current**, **stale** (wrong name or claim), **generic** (fails Step 5's swap test) or **missing**, with the evidence. Judge the live card, and say if the committed file differs or does not exist. If you cannot reach the live one, call it unverified. Change nothing.
 
 ## Step 2: Choose the route
 

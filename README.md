@@ -212,7 +212,7 @@ Installation is covered in [Quick Start](#quick-start): copy the whole skill dir
 
 ```bash
 mkdir -p your-project/.claude/skills
-for d in session-management code-review eval-integrity reconcile ssot-check recover skill-creator guest-circuit angel-diligence; do
+for d in session-management code-review eval-integrity reconcile ssot-check recover skill-creator guest-circuit angel-diligence social-preview; do
   cp -r "$d" your-project/.claude/skills/"$d"
 done
 ```

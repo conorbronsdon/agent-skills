@@ -29,13 +29,12 @@ MEASURE = """<script>addEventListener('load', async () => {
   await document.fonts.ready;
   const W = %d, H = %d, M = %d, out = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let texts = 0;
+  const root = document.documentElement, rootClips = getComputedStyle(root).overflow !== 'visible';
   for (let n; n = walk.nextNode();) {
     const p = n.parentElement;
     if (!n.data.trim() || p.closest('script,style')) continue;
     const s = getComputedStyle(p);
     if (s.visibility === 'hidden' || s.display === 'none') continue;
-    texts++;
     const r = document.createRange(); r.selectNodeContents(n);
     let box = p;
     while (getComputedStyle(box).display === 'inline' && box.parentElement) box = box.parentElement;
@@ -49,7 +48,9 @@ MEASURE = """<script>addEventListener('load', async () => {
       if (t.right > b.right + 1 || t.bottom > b.bottom + slack) {
         out.push('text spills out of its box: ' + label); break; }
       let cut = false;
-      for (let a = box; a && a !== document.body; a = a.parentElement) {
+      for (let a = box; a && a !== root; a = a.parentElement) {
+        // The body's own overflow moves to the viewport unless the root sets one.
+        if (a === document.body && !rootClips) continue;
         if (getComputedStyle(a).overflow === 'visible') continue;
         const c = a.getBoundingClientRect();
         cut = cut || t.left < c.left - 1 || t.right > c.right + 1 || t.top < c.top - slack || t.bottom > c.bottom + slack;
@@ -60,16 +61,20 @@ MEASURE = """<script>addEventListener('load', async () => {
   for (const i of document.images)
     if (!i.complete || !i.naturalWidth) out.push('image did not load: ' + i.getAttribute('src'));
   for (const e of document.querySelectorAll('*'))
-    for (const pseudo of [null, '::before', '::after'])
+    for (const pseudo of [null, '::before', '::after']) {
+      const words = pseudo && getComputedStyle(e, pseudo).content.replace(/^(none|normal)$|url\\([^)]*\\)/g, '');
+      if (words && /[\\p{L}\\p{N}]/u.test(words))
+        out.push('text in ' + pseudo + ' cannot be measured, put it in the page: ' + words.slice(0, 50));
       for (const [, url] of getComputedStyle(e, pseudo).backgroundImage.matchAll(/url\\("([^"]*)"\\)/g)) {
         const loaded = await new Promise(done => {
           const i = new Image(); i.onload = () => done(true); i.onerror = () => done(false); i.src = url; });
         if (!loaded) { out.push('background image did not load: ' + url.split('/').pop().slice(0, 80)); }
       }
+    }
   const left = document.documentElement.outerHTML.match(/\\{\\{[^{}]*\\}\\}/g);
   if (left) out.push('unfilled placeholder: ' + [...new Set(left)].join(' '));
   const e = document.createElement('pre'); e.id = 'card-report';
-  e.textContent = JSON.stringify({texts, problems: out}); document.body.append(e);
+  e.textContent = JSON.stringify({problems: out}); document.body.append(e);
 });</script>"""
 
 

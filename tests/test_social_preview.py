@@ -88,6 +88,10 @@ class RenderTests(unittest.TestCase):
             (dict(support='<span style="display:block;height:40px;overflow:hidden">'
                           '<span style="display:block">one<br>two<br>clipped</span></span>'),
              "text is cut off: clipped"),
+            (dict(support='<style>body{width:300px}</style>x', headline="far beyond the narrowed body"),
+             "text is cut off: far beyond"),
+            (dict(support='<style>.support::before{content:"hidden claim"}</style>x'),
+             'text in ::before cannot be measured, put it in the page: "hidden claim"'),
             (dict(support='<i style="background:url(gone.png)">x</i>'),
              "background image did not load: gone.png"),
             (dict(support="{{support}}"), "unfilled placeholder: {{support}}"),
