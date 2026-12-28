@@ -10,6 +10,7 @@ needs Pillow. `sheet` tiles cards at thumbnail size. Exit 1 means the card
 failed a check, 2 means bad usage or a missing tool.
 """
 import argparse
+from contextlib import contextmanager
 import html
 import json
 import os
@@ -47,10 +48,24 @@ MEASURE = """<script>addEventListener('load', async () => {
         out.push('text outside the safe margin: ' + label); break; }
       if (t.right > b.right + 1 || t.bottom > b.bottom + slack) {
         out.push('text spills out of its box: ' + label); break; }
+      let cut = false;
+      for (let a = box; a && a !== document.body; a = a.parentElement) {
+        if (getComputedStyle(a).overflow === 'visible') continue;
+        const c = a.getBoundingClientRect();
+        cut = cut || t.left < c.left - 1 || t.right > c.right + 1 || t.top < c.top - slack || t.bottom > c.bottom + slack;
+      }
+      if (cut) { out.push('text is cut off: ' + label); break; }
     }
   }
   for (const i of document.images)
     if (!i.complete || !i.naturalWidth) out.push('image did not load: ' + i.getAttribute('src'));
+  for (const e of document.querySelectorAll('*'))
+    for (const pseudo of [null, '::before', '::after'])
+      for (const [, url] of getComputedStyle(e, pseudo).backgroundImage.matchAll(/url\\("([^"]*)"\\)/g)) {
+        const loaded = await new Promise(done => {
+          const i = new Image(); i.onload = () => done(true); i.onerror = () => done(false); i.src = url; });
+        if (!loaded) { out.push('background image did not load: ' + url.split('/').pop().slice(0, 80)); }
+      }
   const left = document.documentElement.outerHTML.match(/\\{\\{[^{}]*\\}\\}/g);
   if (left) out.push('unfilled placeholder: ' + [...new Set(left)].join(' '));
   const e = document.createElement('pre'); e.id = 'card-report';
@@ -98,6 +113,16 @@ def chrome(page, size, work, *extra):
         raise Failure("Chrome timed out")
 
 
+@contextmanager
+def workdir():
+    # Chrome can hold its profile open for a moment on Windows, so ignore leftovers.
+    path = tempfile.mkdtemp(prefix="card-")
+    try:
+        yield Path(path)
+    finally:
+        shutil.rmtree(path, ignore_errors=True)
+
+
 def png_size(path):
     data = path.read_bytes()[:24]
     if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 24:
@@ -141,12 +166,13 @@ def render(args):
     source = args.card.resolve()
     if not source.is_file():
         raise Failure(f"no such file: {args.card}")
-    text = source.read_text(encoding="utf-8")
+    text = source.read_text(encoding="utf-8-sig")
     base = f'<base href="{html.escape(source.parent.as_uri())}/">'
-    with tempfile.TemporaryDirectory(prefix="card-", ignore_cleanup_errors=True) as tmp:
-        work = Path(tmp)
+    with workdir() as work:
         page = work / "card.html"
-        page.write_text(text.replace("<head>", "<head>" + base, 1), encoding="utf-8")
+        # A base tag right after the doctype lands in the head, however the page writes its own.
+        doctype = re.match(r"\s*(<!doctype[^>]*>)?", text, re.I).end()
+        page.write_text(text[:doctype] + base + text[doctype:], encoding="utf-8")
         probe = work / "probe.html"
         probe.write_text(page.read_text(encoding="utf-8") + MEASURE % (*size, MARGIN), encoding="utf-8")
         found = re.search(r'<pre id="card-report">(.*?)</pre>', chrome(probe, size, work, "--dump-dom"), re.S)
@@ -169,8 +195,7 @@ def sheet(args):
                     f"{html.escape(c.resolve().parent.parent.name + ' / ' + c.name)}</figcaption></figure>" for c in args.cards)
     # Headless windows narrower than about 500px are cropped, so keep a floor.
     size = (max(500, columns * 420 + 20), rows * 250 + 20)
-    with tempfile.TemporaryDirectory(prefix="sheet-", ignore_cleanup_errors=True) as tmp:
-        work = Path(tmp)
+    with workdir() as work:
         page = work / "sheet.html"
         page.write_text('<!doctype html><meta charset="utf-8"><style>body{margin:10px;background:#fff;display:grid;'
                         f"grid-template-columns:repeat({columns},420px);font:14px sans-serif}}figure{{margin:10px;height:230px}}"
