@@ -70,7 +70,8 @@ class RenderTests(unittest.TestCase):
 
     def test_rejects_bad_cards_without_writing(self):
         cases = [
-            (dict(name="a_name_that_is_far_too_long_for_this"), "text spills out of its box: a_name_that_is"),
+            (dict(name='<span style="display:inline-block;width:60px">squeezed</span>'),
+             "text spills out of its box: squeezed"),
             (dict(headline="word " * 90), "text outside the safe margin"),
             (dict(support="{{support}}"), "unfilled placeholder: {{support}}"),
         ]
