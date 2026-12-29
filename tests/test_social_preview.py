@@ -121,8 +121,9 @@ class RenderTests(unittest.TestCase):
 
     def test_sheet_tiles_cards(self):
         source = ROOT / "docs/social-preview.png"
-        out = self.dir / "sheet.png"
-        self.assertEqual(run("sheet", out, source, source, source, source).returncode, 0)
+        out = self.dir / "new folder" / "sheet.png"
+        result = run("sheet", out, source, source, source, source)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(card.png_size(out), (1280, 520))
 
 
