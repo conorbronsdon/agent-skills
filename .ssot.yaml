@@ -17,7 +17,7 @@ vendored:
       sha256: 924b5f170ee8f1bcc70aebca5664115905f2115a292a85a6f55d543a4fd45739
   - name: reconcile
     file: reconcile/SKILL.md
-    sha256: 157ff153afb12425c07729199f240668ed6e00c6fd7250d10f4fa86b377ed257
+    sha256: e2bf27f2831b152c002218ebc2eae426cc2b661626ffc767096abdc6f76b5d45
     note: "Collection uses fixed paths instead of workspace.yaml, and adds a per-worktree uncommitted check and a Git trial merge."
     upstream:
       repo: agent-workspace
@@ -80,7 +80,7 @@ vendored:
       file: references/claude-code-frontmatter.md
   - name: reconcile-overlap
     file: reconcile/scripts/overlap.py
-    sha256: d3a078b78039d22eb8f53105da0e9c9113c7645d232b479f2b711ff44b808823
+    sha256: a400050edb50faaa1ee9e2a48a688f54bc06ad89d825a249c5e58a35188c7185
     note: "Compare committed tips with the exact upstream helper."
     upstream:
       repo: agent-workspace

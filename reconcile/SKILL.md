@@ -83,7 +83,7 @@ git merge-tree --write-tree --name-only "$left" "$right"
 ```
 
 Exit 0 merges cleanly, 1 lists the conflicting paths, anything else is unresolved. Trust it over
-the helper: edits to adjacent lines are `disjoint` there and still conflict in Git.
+the helper, which can say `overlapping` when both sides made the same edit and Git merges it.
 Never report "no conflict" from reading diffs.
 
 The helper's JSON compares committed tips only. Review `structural` (including renames,

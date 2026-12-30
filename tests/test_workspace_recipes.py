@@ -1,8 +1,10 @@
 """Run the shell recipes in recover and reconcile against real repositories."""
+import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -135,6 +137,22 @@ class RecipeTests(unittest.TestCase):
         self.assertIn(" M app.py", section)
         self.assertIn("+one = 5", section)
         self.assertIn("?? notes.txt", section)
+
+    def test_helper_matches_git_on_nearby_edits(self):
+        lines = [f"line {n}\n" for n in range(9)]
+        self.commit("Lines", {"list.txt": "".join(lines)})
+        for name, index in (("first", 2), ("neighbour", 3), ("distant", 7)):
+            edited = lines[:index] + [f"{name}\n"] + lines[index + 1:]
+            self.branch(name, {"list.txt": "".join(edited)})
+        helper = ROOT / "reconcile/scripts/overlap.py"
+        for name, expected, exit_code in (("neighbour", "overlapping", 1), ("distant", "disjoint", 0)):
+            with self.subTest(name=name):
+                report = subprocess.run([sys.executable, str(helper), "first", name], cwd=self.repo,
+                                        env=self.env, check=True, capture_output=True, text=True).stdout
+                self.assertEqual(json.loads(report)["shared"][0]["classification"], expected)
+                merge = subprocess.run(["git", "merge-tree", "--write-tree", "first", name],
+                                       cwd=self.repo, env=self.env, capture_output=True)
+                self.assertEqual(merge.returncode, exit_code)
 
     def test_adjacent_edits_are_reported_as_a_conflict(self):
         self.branch("left", {"app.py": "one = 10\ntwo = 2\n\n\nif one:\n    two = 3\n"})

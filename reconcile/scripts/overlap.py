@@ -38,20 +38,19 @@ def changes(base, tip):
 
 
 def ranges(change):
-    """Represent base lines by odd points and insertion gaps by even points."""
+    """Return (start, end) base offsets per hunk, using the diff settings git merge uses."""
     patch = git('diff', '--no-color', '--no-ext-diff', '--no-textconv', '--unified=0', '--inter-hunk-context=0',
-                change['old'], change['new'])
+                '--diff-algorithm=histogram', '--no-indent-heuristic', change['old'], change['new'])
     spans = []
     for start, count in re.findall(rb'^@@ -(\d+)(?:,(\d+))? \+', patch, re.M):
         line, size = int(start), int(count or 1)
-        if size:
-            spans.append((2 * line - 1, 2 * (line + size - 1) - 1))
-        else:
-            spans.append((2 * line, 2 * line))
+        first = line - 1 if size else line
+        spans.append((first, first + size))
     return spans
 
 
 def intersects(left, right):
+    """Ranges that only touch count too: Git reports edits to neighbouring lines as a conflict."""
     i = j = 0
     while i < len(left) and j < len(right):
         if left[i][1] < right[j][0]:
