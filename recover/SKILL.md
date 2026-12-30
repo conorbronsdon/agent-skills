@@ -2,7 +2,7 @@
 name: recover
 description: Scan for orphaned worktrees and stale branches after crashes or abandoned sessions. Offers safe cleanup options.
 ---
-<!-- x-source: agent-workspace/skills/recover/SKILL.md @ ee0cab6ddd11 -->
+<!-- x-source: agent-workspace/skills/recover/SKILL.md @ 6d887301fc5c -->
 
 # /recover — Worktree & Branch Cleanup
 

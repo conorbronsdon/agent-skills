@@ -9,71 +9,71 @@ repos:
 vendored:
   - name: recover
     file: recover/SKILL.md
-    sha256: 8e2a343c0dffc9c2ca299fea902cd410afe840aeb7c8fcd5acfb1a4d1a3b997c
+    sha256: 1304d37aa6754e5e1936c1b3f8b5a5a6b912ec274f1d4aea54c58fcdfacdb506
     note: "Collection uses fixed paths instead of workspace.yaml, and adds squash-merge, stash and unreferenced-commit checks plus guarded worktree removal."
     upstream:
       repo: agent-workspace
       file: skills/recover/SKILL.md
-      sha256: 924b5f170ee8f1bcc70aebca5664115905f2115a292a85a6f55d543a4fd45739
+      sha256: daffed208fc73caef3341baeab858eee2d5e0bdce52e16c7eef327600eedbf5c
   - name: reconcile
     file: reconcile/SKILL.md
-    sha256: e2bf27f2831b152c002218ebc2eae426cc2b661626ffc767096abdc6f76b5d45
-    note: "Collection uses fixed paths instead of workspace.yaml, and adds a per-worktree uncommitted check and a Git trial merge."
+    sha256: 1724476a23723b1d0cb5e1d5969e24760dafbc8b8ce54945d9eb4b2966bf2602
+    note: "Collection uses fixed paths instead of workspace.yaml, and adds a per-worktree uncommitted check and a Git trial merge. The per-session log note is not ported yet (#63)."
     upstream:
       repo: agent-workspace
       file: skills/reconcile/SKILL.md
-      sha256: a53ed8aa88ca2971be8ad16ffe9e27d5e4015483a597c0b61d8426f5f9a6aedc
+      sha256: c9924f7cb523b7a6d05c53609d3bce3ee4bd03e0af8f33ceb43f58652b074573
   - name: session-start
     file: session-management/SKILL.md
-    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
-    note: "Four operations share a bundled dispatcher and fixed project layout."
+    sha256: 17344bc13957620c5fbb9f34722e955093387360934cf0949a80b1e0e8e20630
+    note: "Four operations share a bundled dispatcher and fixed project layout. Per-session log files and task check-off are not ported yet (#63)."
     upstream:
       repo: agent-workspace
       file: skills/start/SKILL.md
-      sha256: ab847b3851ad629d9905d0dfe59564e3e73a6b2f431e5e19390e84c7dfef2f23
+      sha256: cbd3627c6a1eb836b532a4bc9407cb26bd2df486d643a34e6880f1324e52d35f
   - name: session-end
     file: session-management/SKILL.md
-    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
-    note: "Four operations share a bundled dispatcher and fixed project layout."
+    sha256: 17344bc13957620c5fbb9f34722e955093387360934cf0949a80b1e0e8e20630
+    note: "Four operations share a bundled dispatcher and fixed project layout. Per-session log files and task check-off are not ported yet (#63)."
     upstream:
       repo: agent-workspace
       file: skills/end/SKILL.md
-      sha256: 4a233fa384761173186c825a9295ee4214b065da68633c706dcf3ee5844f1bad
+      sha256: e3869218f6ece109949eeb98aa2b0d18beaeb697dceedcaae9ffd30f791dea7d
   - name: session-today
     file: session-management/SKILL.md
-    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
-    note: "Four operations share a bundled dispatcher and fixed project layout."
+    sha256: 17344bc13957620c5fbb9f34722e955093387360934cf0949a80b1e0e8e20630
+    note: "Four operations share a bundled dispatcher and fixed project layout. Per-session log files and task check-off are not ported yet (#63)."
     upstream:
       repo: agent-workspace
       file: skills/today/SKILL.md
-      sha256: 8012c96c57da507fb94d98a1a9048e1256f28f275b3710c7d9f965384ef20e97
+      sha256: bcf247c206f7c010d9995b576efec154829b52d0e66d46dca9c603a99c71ce39
   - name: session-update
     file: session-management/SKILL.md
-    sha256: 1bfaab310a44fac2450fbe6471161c1e1958d6cf46769d4921ed016a697301f8
-    note: "Four operations share a bundled dispatcher and fixed project layout."
+    sha256: 17344bc13957620c5fbb9f34722e955093387360934cf0949a80b1e0e8e20630
+    note: "Four operations share a bundled dispatcher and fixed project layout. Per-session log files and task check-off are not ported yet (#63)."
     upstream:
       repo: agent-workspace
       file: skills/update/SKILL.md
-      sha256: b66a395001395c7cbeb5ffc07cf85c9b4da58068461aa9233cd65e61874fe94b
+      sha256: 4f3c7f935bf3f47feaf84637fb5032d522ad67c66f427916d2a3a158d6b31578
   - name: skill-creator
     file: skill-creator/SKILL.md
-    sha256: 8d870d5296caff72ba29389da7f3a3af83c42e3a5d4a8db1cf310dd730925cd3
+    sha256: 4dd6be82f4d18c7bf7b152a4faa4cc5af6595ceba46cba29a060904e0c72b34f
     note: "Compact Claude-only creation workflow without migration or review modes."
     upstream:
       repo: agent-skill-builder
       file: SKILL.md
-      sha256: c087af1bdacf216ec94824b6c62804a8584638653a32a5c27d03790e305f34a2
+      sha256: 2db224bd3d3578414404c56bd936b8376dde8ea1d7c967d5cddbf6299a4feba5
   - name: eval-integrity
     file: eval-integrity/SKILL.md
-    sha256: a15d111ca1efad0f60505b683d4d424881e2728a79eda7912b851dc66183974e
+    sha256: c78f47e64e1f55ce343f532a5094116fef933e31e808e4368b0e1d6ec4828c43
     note: "Markdown-only audit retains open gaps and marks inaccessible evidence UNVERIFIED."
     upstream:
       repo: eval-integrity
       file: SKILL.md
-      sha256: a9edd4be93df5006d064896c9116507e46f8130cc2588fd19aca7a0e540035c8
+      sha256: 3dcbdaac0a3db27e303c24e41c3dfa55b6e8ae7c9b4d1fc24a3542ecd64e9f43
   - name: frontmatter-reference
     file: skill-creator/reference.md
-    sha256: 2f78ca56f29db21b897651d6bcde4f2c2c893e944b38216b1f8a02b3c4b9835c
+    sha256: d3f9ab250988de08777f648558d46c9d96976bc149aca3038928f2cca4cb6980
     note: "Copy the reviewed snapshot verbatim."
     upstream:
       repo: agent-skill-builder

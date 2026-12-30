@@ -3,7 +3,7 @@ name: eval-integrity
 description: Audit an LLM evaluation or benchmark for contamination, holdout hygiene, judge bias, reproducibility and leaderboard integrity. Give a seven-dimension Markdown report with evidence, severity and concrete fixes.
 argument-hint: "[path-to-benchmark-repo]"
 ---
-<!-- x-source: eval-integrity/SKILL.md @ e4f73032c976 -->
+<!-- x-source: eval-integrity/SKILL.md @ 459d0c9a6830 -->
 
 # eval-integrity — Benchmark Credibility Audit
 
@@ -105,6 +105,8 @@ Severity is about consequence, not effort. Two levels:
 When unsure, ask: *can a critic use this gap to throw out the headline number?* If yes, INVALIDATING.
 
 ## Step 5: Assemble the report
+
+For each PRESENT rating that could clear an INVALIDATING gap, follow the cited line into the actual run. Confirm the guard executes, including author-family exclusions. Identify any stubbed calls. Cite a file and line for each rating or record where you searched for missing evidence. Mark inaccessible evidence UNVERIFIED.
 
 Collect the seven subagent reports into one scored audit. Lead with the verdict and the invalidating gaps — those are what the author needs to fix before publishing.
 

@@ -2,7 +2,7 @@
 name: reconcile
 description: Tripwire check for multi-session drift. Scans state files, recent commits, and file conflicts caused by parallel Claude Code sessions.
 ---
-<!-- x-source: agent-workspace/skills/reconcile/SKILL.md @ ee0cab6ddd11 -->
+<!-- x-source: agent-workspace/skills/reconcile/SKILL.md @ 6d887301fc5c -->
 
 # /reconcile — Multi-Session Drift Check
 

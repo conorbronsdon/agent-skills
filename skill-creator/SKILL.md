@@ -3,7 +3,7 @@ name: skill-creator
 description: Create a Claude Code skill or slash command from a recurring task. Choose invocation controls, define inputs and outputs, draft SKILL.md, and test discovery.
 argument-hint: "[task description]"
 ---
-<!-- x-source: agent-skill-builder/SKILL.md @ bebc16c466c7 -->
+<!-- x-source: agent-skill-builder/SKILL.md @ dbf6a13cd9a5 -->
 
 # skill-creator — Build New Skills Fast
 
@@ -32,11 +32,11 @@ Ask (or infer from context):
   - **User-only** (side effects, or timing the user controls: publish, send, deploy, log) → `disable-model-invocation: true`. Bonus: the description is then *not* loaded into every session — zero ambient context cost.
   - **Claude-only** (background knowledge, not an action) → `user-invocable: false`.
   - **Both** (default) → the description must carry the trigger keywords, and it becomes a permanent per-session context cost. Make it earn that.
-- **Arguments**: does the user pass input on the command line? If yes: set `argument-hint`, and use `$ARGUMENTS` (or `$0`/`$1`, or named `arguments:`) in the body. Don't make Claude guess what the trailing text means.
+- **Arguments**: does the user pass input on the command line? If yes: set `argument-hint`, and use `\$ARGUMENTS` (or `\$0`/`\$1`, or named `arguments:`) in the body. Don't make Claude guess what the trailing text means.
 - **Input/Output**: what does it read (files, MCP data, live command output), what does it produce?
 - **Tools**: `allowed-tools` is a *pre-approval grant* (no permission prompts while active), not a restriction — scope entries tightly, e.g. `Bash(git add *)` not `Bash`. Use `disallowed-tools` to actually remove tools.
 - **Where it runs**: inline (default — shares conversation context) or `context: fork` + `agent:` for isolated, self-contained tasks. Fork only works when the body is an explicit task, not reference guidelines.
-- **Data at load time**: use dynamic context injection (`` !`command` `` at line start) to inline live data (a diff, a status file) before Claude reads the skill.
+- **Data at load time**: use dynamic context injection (`` !`command` `` at line start) to inline live data (a diff, a status file) before Claude reads the skill. Keep commands read-only and never interpolate user arguments. A failed or unapproved command aborts loading.
 - Only set `model`/`effort` overrides with a specific reason. Use `paths:` for skills scoped to certain files.
 
 ### 2. Write the description — the context-budget step
@@ -56,7 +56,7 @@ description: Summarize supplied meeting notes into decisions, owners and open qu
 argument-hint: "[notes path]"
 ---
 
-Read the notes specified by $ARGUMENTS. If none are supplied, ask for them.
+Read the notes specified by \$ARGUMENTS. If none are supplied, ask for them.
 Return decisions, owners, deadlines and open questions. Mark missing owners
 or dates as unknown. Cite the line supporting each decision.
 ```
