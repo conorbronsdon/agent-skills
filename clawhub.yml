@@ -47,13 +47,13 @@ skills:
 
   - slug: recover
     name: Recover
-    version: 1.1.0
+    version: 1.2.0
     categories: [development, operations]
     topics: [git, worktree, cleanup, claude-code]
 
   - slug: reconcile
     name: Reconcile
-    version: 1.1.0
+    version: 1.2.0
     categories: [development, operations]
     topics: [git, parallel-sessions, drift, claude-code]
 
