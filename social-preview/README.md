@@ -2,7 +2,7 @@
 
 Makes the 1280×640 card people see when a repo link is shared, and keeps it honest. The skill reads the project, picks something only that project could show, renders a card, checks it, and walks through publishing it. Run with `/social-preview`, or ask your agent to "refresh this repo's social card".
 
-![The collection's own card, made with this skill](../docs/social-preview.png)
+![A card this skill made for this collection, showing the output of ./install.sh list](../docs/social-preview-example.png)
 
 | Route | Good for | Needs |
 |---|---|---|
