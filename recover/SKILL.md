@@ -69,28 +69,51 @@ if [ -n "$BASE" ]; then git -C "$worktree" log --oneline "$BASE"..HEAD; fi
 ```
 
 If the base is unknown or any inspection fails, report UNKNOWN and hold. Otherwise classify each as:
-- **CLEAN:** no unmerged commits, no local data including ignored files — still check activity and approval
-- **HAS COMMITS:** unmerged commits exist — needs a merge decision
+- **CLEAN:** no unmerged commits, no local data. Any ignored file means it is not CLEAN. Still check activity and approval
+- **HAS COMMITS:** unmerged commits exist — needs a merge decision, unless step 3 shows the branch LANDED
 - **HAS CHANGES:** uncommitted work — needs a save decision
 - **BOTH:** unmerged commits AND uncommitted changes — needs careful handling
 
-### 3. List stale branches
+### 3. List stale branches and stashes
 
 ```bash
-if [ -n "$BASE" ]; then git branch --no-merged "$BASE"; fi
 git for-each-ref --sort=-committerdate --format='%(refname:short) %(committerdate:relative) %(subject)' refs/heads/
+git stash list
 ```
+
+Git calls a squash-merged branch unmerged. Sort the unmerged branches by whether their combined change is already in the base:
+
+```bash
+patch_ids() { git patch-id --verbatim | cut -d' ' -f1; }
+git for-each-ref --no-merged="$BASE" --format='%(refname)' refs/heads/ | while read -r ref; do
+  fork=$(git merge-base "$BASE" "$ref") || fork=
+  change=
+  [ -z "$fork" ] || change=$(git diff --binary --full-index "$fork" "$ref" | patch_ids)
+  if [ -n "$change" ] && git log -p --binary --full-index "$fork..$BASE" | patch_ids | grep -qx "$change"
+  then echo "LANDED $ref"; else echo "UNMERGED $ref"; fi
+done
+```
+
+This needs `BASE` from step 0 and Git 2.39+; older versions show everything as UNMERGED. A branch that gained commits after its squash merge stays UNMERGED.
 
 Classify:
 - **MERGED:** reachable from the verified base — check checkout and activity before proposing deletion
-- **STALE:** last commit >7 days ago, not merged — flag for review
-- **ACTIVE:** recent commits — leave alone
+- **LANDED:** squash-merged — propose deletion, never a merge or cherry-pick
+- **STALE:** UNMERGED, last commit >7 days ago — flag for review
+- **ACTIVE:** UNMERGED, recent commits — leave alone
+
+Report stashes as unsaved work. Never drop them during cleanup.
 
 ### 4. Check for prunable git state
 
 ```bash
 git worktree prune --dry-run --verbose
+git worktree list --porcelain | sed -n 's/^HEAD //p' | sort -u | while read -r commit; do
+  [ -n "$(git for-each-ref --contains "$commit" refs/heads/ refs/remotes/ refs/tags/)" ] || echo "AT RISK $commit"
+done
 ```
+
+An AT RISK commit is on no branch or tag, so pruning or removing its worktree loses it. This includes entries whose directory is already gone. Make saving it the first proposed action: `git branch recovered-<short-hash> <commit>`.
 
 ### 5. Report
 
@@ -105,8 +128,11 @@ WORKTREES:
 
 BRANCHES:
 - Merged (review required): [list]
+- Landed by squash merge (review required): [list]
 - Stale (>7 days, not merged): [list]
 - Active: [list]
+
+STASHES: [list]
 
 PROPOSED ACTIONS:
 1. [action] — [target] — [reason]
@@ -117,13 +143,23 @@ OVERALL: [CLEAN / N items need attention]
 ### 6. Cleanup (with approval only)
 
 **Only proceed when explicitly approved.** Immediately before each action recheck activity, lock, full tip, base, branch, status including ignored files and the exact set of affected paths. Cancel on any difference or failure. Skip branches checked out anywhere. Never force worktree removal. For bulk prune repeat the dry run and require approval covering every entry. Options:
-- Remove orphaned worktree (CLEAN): `git worktree remove <path>`
+- Remove orphaned worktree (CLEAN, not AT RISK) with the guarded command below
 - Merge unmerged commits: `git merge <branch> --no-ff`
 - Cherry-pick specific commits: `git cherry-pick <hash>`
 - Delete merged branches: `git branch -d <branch>`
+- Delete landed branches: rerun the step 3 check, record the tip hash in the report, then `git branch -D <branch>`
 - Delete stale branches (confirmed discard): `git branch -D <branch>`
-- Prune stale entries: `git worktree prune`
+- Prune stale entries: rerun the step 4 check and save every AT RISK commit to a branch, then `git worktree prune`
 - Prune remote refs only when explicitly requested. First review `git remote prune origin --dry-run` and obtain approval for the exact list before `git remote prune origin`.
+
+`git worktree remove` deletes ignored files such as `.env.local` without warning, even without `--force`. Always remove through this check:
+
+```bash
+left=$(git --no-optional-locks -C "$worktree" status --porcelain --untracked-files=all --ignored=matching) || left=UNREADABLE
+if [ -z "$left" ]; then git worktree remove "$worktree"; else printf 'KEPT %s\n%s\n' "$worktree" "$left"; fi
+```
+
+For a KEPT worktree, name the files and ask about them. General approval to clean up does not cover them.
 
 ## Design Principles
 

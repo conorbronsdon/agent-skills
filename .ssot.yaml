@@ -9,16 +9,16 @@ repos:
 vendored:
   - name: recover
     file: recover/SKILL.md
-    sha256: 72bf75e9c9435882613ff09991a2e953953ce736213624f6d55da59add755774
-    note: "Collection uses fixed paths instead of workspace.yaml."
+    sha256: 8e2a343c0dffc9c2ca299fea902cd410afe840aeb7c8fcd5acfb1a4d1a3b997c
+    note: "Collection uses fixed paths instead of workspace.yaml, and adds squash-merge, stash and unreferenced-commit checks plus guarded worktree removal."
     upstream:
       repo: agent-workspace
       file: skills/recover/SKILL.md
       sha256: 924b5f170ee8f1bcc70aebca5664115905f2115a292a85a6f55d543a4fd45739
   - name: reconcile
     file: reconcile/SKILL.md
-    sha256: 99f47afbdaa79c3e583ee9f770efc8a5a859cf795deda3ab5b07ebcd9eb14121
-    note: "Collection uses fixed paths instead of workspace.yaml."
+    sha256: 157ff153afb12425c07729199f240668ed6e00c6fd7250d10f4fa86b377ed257
+    note: "Collection uses fixed paths instead of workspace.yaml, and adds a per-worktree uncommitted check and a Git trial merge."
     upstream:
       repo: agent-workspace
       file: skills/reconcile/SKILL.md

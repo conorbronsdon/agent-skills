@@ -50,7 +50,21 @@ git worktree list --porcelain -z
 
 Parse NUL-delimited worktree fields and records, preserving whitespace. For each tip with a known ancestor checkpoint, inspect `git log --name-status "$checkpoint..$tip"`. For new refs, rewritten history or a first run, compare from the merge base with the verified default ref when known. Still inspect local pairs when the default is unknown. Include the default side of each comparison. Note missing refs and gaps. Never use a time window as a completeness guarantee.
 
-For each worktree inspect `git -C "$worktree" status --porcelain --untracked-files=all`, staged and unstaged diffs separately. Include untracked path collisions. Mark inaccessible worktrees unknown. Outside Git continue with state checks only.
+A session may have saved nothing but uncommitted edits, and a branch comparison never shows those. Check every worktree:
+
+```bash
+git worktree list --porcelain -z | while IFS= read -r -d '' field; do
+  case "$field" in "worktree "*) ;; *) continue ;; esac
+  worktree=${field#worktree }
+  echo "== $worktree ($(git -C "$worktree" branch --show-current))"
+  [ -z "$BASE" ] || git -C "$worktree" log --oneline --name-status "$BASE..HEAD"
+  echo "-- uncommitted"
+  git --no-optional-locks -C "$worktree" status --short --untracked-files=all || echo UNKNOWN
+  git --no-optional-locks -C "$worktree" diff HEAD
+done
+```
+
+Credit each change to the session whose header it appears under. Compare the uncommitted edits with the other sessions too, including untracked path collisions. Mark inaccessible worktrees unknown. Outside Git continue with state checks only.
 
 ### 2. Check for file-level conflicts
 
@@ -62,7 +76,17 @@ bundled [comparison helper](scripts/overlap.py) with Python 3 if available.
 python3 "$skill_dir/scripts/overlap.py" "$left" "$right"
 ```
 
-The JSON compares committed tips only. Review `structural` (including renames,
+Then ask Git whether the pair merges. This leaves refs and files alone (Git 2.38+):
+
+```bash
+git merge-tree --write-tree --name-only "$left" "$right"
+```
+
+Exit 0 merges cleanly, 1 lists the conflicting paths, anything else is unresolved. Trust it over
+the helper: edits to adjacent lines are `disjoint` there and still conflict in Git.
+Never report "no conflict" from reading diffs.
+
+The helper's JSON compares committed tips only. Review `structural` (including renames,
 deletions, mode changes and competing additions) and `unresolved` results manually.
 `overlapping` and `disjoint` describe base-line ranges. Even disjoint hunks can
 contradict each other. Exit 2 means incomplete evidence. Without the helper, use
