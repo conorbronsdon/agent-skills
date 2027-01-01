@@ -208,6 +208,7 @@ def sheet(args):
         shot = screenshot(page, size, work)
         if args.out.exists() and not args.force:
             raise Failure(f"{args.out} exists; pass --force to replace it")
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(shot, args.out)
     print(f"wrote {args.out}")
 
